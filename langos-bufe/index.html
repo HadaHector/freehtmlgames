@@ -80,7 +80,7 @@
     </div>
     <button class="btn" id="playBtn">Play</button>
     <div class="links"><button class="muteBtn"></button><a href="../">← All games</a></div>
-    <div class="ver">v1.3.0</div>
+    <div class="ver">v1.4.0</div>
   </div>
 </div>
 
@@ -168,34 +168,45 @@ const TOPPINGS = [
   { id: 'onion', name: 'Lilahagyma', en: 'red onion', day: 6, price: 100 },
   { id: 'sausage', name: 'Kolbász', en: 'paprika sausage', day: 8, price: 250 },
 ];
+// everything served besides lángos; st = the station that makes it
 const EXTRAS = {
-  drink: { name: 'Málnaszörp', en: 'raspberry soda', day: 3, price: 400 },
-  hekk: { name: 'Hekk', en: 'fried fish', day: 5, price: 900 },
-  corn: { name: 'Főtt kukorica', en: 'boiled corn', day: 7, price: 500 },
+  szorp: { name: 'Málnaszörp', en: 'raspberry soda', day: 3, price: 400, st: 'cups' },
+  hekk: { name: 'Hekk', en: 'fried fish', day: 5, price: 900, st: 'hekk' },
+  corn: { name: 'Főtt kukorica', en: 'boiled corn', day: 7, price: 500, st: 'corn' },
+  ice_van: { name: 'Vaníliás jégkrém', en: 'vanilla ice lolly', day: 10, price: 450, st: 'ice' },
+  ice_choc: { name: 'Csokis jégkrém', en: 'chocolate ice lolly', day: 10, price: 450, st: 'ice' },
+  limo: { name: 'Limonádé', en: 'lemonade', day: 12, price: 450, st: 'cups' },
+  coffee: { name: 'Kávé', en: 'espresso', day: 14, price: 350, st: 'coffee' },
+  ice_straw: { name: 'Epres jégkrém', en: 'strawberry ice lolly', day: 16, price: 450, st: 'ice' },
 };
 const LANGOS_PRICE = 600;
 const LOCS = ['Siófok', 'Balatonfüred', 'Tihany', 'Badacsony', 'Keszthely'];
 const NEW_ON = {
-  1: [['langos', 'Lángos', 'Tap the dough crate to fry one. Tap it when golden to move it to a plate. Leave it too long and it burns!'],
-      ['garlic', 'Fokhagyma', 'Garlic sauce. Most people want it first.'],
+  1: [['langos', 'Lángos', 'Tap the fryer to drop in the dough. Tap it when golden to move it to a plate. Leave it too long and it burns!'],
+      ['garlic', 'Fokhagyma', 'Garlic sauce. Most people want it.'],
       ['cream', 'Tejföl', 'Sour cream. Add the toppings shown, in any order.']],
   2: [['cheese', 'Sajt', 'Grated cheese, the third classic.']],
-  3: [['drink', 'Málnaszörp', 'Raspberry soda. Tap the tap to pour, then serve it.']],
+  3: [['szorp', 'Málnaszörp', 'Raspberry soda. Tap the jug to pour a glass, then serve it.']],
   4: [['ham', 'Sonka', 'Ham, for the hungry.']],
-  5: [['hekk', 'Hekk', 'The Balaton classic. Tap the fish crate, wait until golden, then serve. It can burn too!']],
+  5: [['hekk', 'Hekk', 'The Balaton classic. Tap the hekk fryer, wait until golden, then serve. Don\'t forget it!']],
   6: [['onion', 'Lilahagyma', 'Red onion rings.']],
-  7: [['corn', 'Főtt kukorica', 'Boiled corn on the cob. Tap the pot, serve when ready. Don\'t let it go mushy.']],
+  7: [['corn', 'Főtt kukorica', 'Boiled corn on the cob. Tap the pot, serve when ready.']],
   8: [['sausage', 'Kolbász', 'Paprika sausage slices.']],
+  10: [['ice_van', 'Vaníliás jégkrém', 'Ice lollies, straight from the freezer: tap one, then tap the customer.'],
+       ['ice_choc', 'Csokis jégkrém', 'Chocolate-dipped. Check which one they want!']],
+  12: [['limo', 'Limonádé', 'Fresh lemonade, poured from its own jug.']],
+  14: [['coffee', 'Kávé', 'An espresso for the grown-ups. Tap the machine and wait a moment.']],
+  16: [['ice_straw', 'Epres jégkrém', 'Strawberry ice lolly, the summer favourite.']],
 };
 // equipment comes with the days: each entry in days adds one level of the upgrade
 const UPGRADES = [
   { id: 'plates', icon: '🍽️', name: 'Third plate', desc: 'Make 3 lángos at once.', days: [3] },
-  { id: 'umbrella', icon: '⛱️', name: 'Beach umbrella', desc: 'Shade! Customers wait 15% longer.', days: [4, 14] },
+  { id: 'umbrella', icon: '⛱️', name: 'Beach umbrella', desc: 'Shade! Customers wait 15% longer.', days: [4, 15] },
   { id: 'fryslot', icon: '🍳', name: 'Third fryer basket', desc: 'Fry 3 lángos at once.', days: [5] },
-  { id: 'cups', icon: '🥤', name: 'Second soda tap', desc: 'Pour 2 drinks at once.', days: [6] },
-  { id: 'oil', icon: '🔥', name: 'Hotter oil', desc: 'Lángos and hekk fry 20% faster.', days: [8, 12] },
+  { id: 'cups', icon: '🥤', name: 'Second glass', desc: 'Pour 2 drinks at once.', days: [6] },
+  { id: 'oil', icon: '🔥', name: 'Hotter oil', desc: 'Lángos and hekk fry 20% faster.', days: [8, 13] },
   { id: 'hekkslot', icon: '🐟', name: 'Bigger hekk fryer', desc: 'Fry 2 fish at once.', days: [9] },
-  { id: 'radio', icon: '📻', name: 'Retro radio', desc: 'Summer hits: +25% tips.', days: [10] },
+  { id: 'radio', icon: '📻', name: 'Retro radio', desc: 'Summer hits: +25% tips.', days: [11] },
   { id: 'pot', icon: '🌽', name: 'Bigger corn pot', desc: 'Boil 2 corn at once.', days: [11] },
 ];
 const LAST_DAY = 20;
@@ -203,23 +214,6 @@ const SLOT_X = [52, 151, 250, 349];
 const SKIN = ['#f6d3b3', '#eabf98', '#d9a27a', '#b97d55', '#8a5a3b', '#f3c9a8', '#ffdcc2'];
 const HAIR = ['#2b1b10', '#5a3a1e', '#a0692e', '#e3c16f', '#c9c9c9', '#8b2a1a', '#151515'];
 const SHIRT = ['#e74c3c', '#3498db', '#f1c40f', '#2ecc71', '#9b59b6', '#ff8fab', '#1abc9c', '#f39c12', '#ffffff', '#34495e'];
-
-// station rectangles (base coordinates, 400 x 720)
-const R = {
-  plate: i => [8 + i * 128, 350, 120, 88],
-  top: i => [6 + i * 65, 446, 61, 86],
-  dough: [8, 540, 58, 86],
-  fryer: [70, 540, 200, 86],
-  fry: i => [76 + i * 64, 548, 60, 70],
-  disp: [276, 540, 116, 86],
-  cup: i => [284 + i * 52, 556, 46, 66],
-  fish: [8, 634, 58, 80],
-  hekkF: [70, 634, 140, 80],
-  hekk: i => [76 + i * 66, 642, 62, 64],
-  pot: [216, 634, 122, 80],
-  corn: i => [224 + i * 54, 642, 52, 64],
-  trash: [344, 634, 48, 80],
-};
 
 // ---------------------------------------------------------------- save
 const SAVE_KEY = 'langos-bufe.save';
@@ -268,26 +262,33 @@ function itemPrice(o) { return o.type === 'langos' ? LANGOS_PRICE + o.top.reduce
 
 // ---------------------------------------------------------------- orders & days
 // Difficulty of an order = taps needed to make and serve it.
-// Lángos: dough + move to plate + one per topping + serve = 3 + toppings. Drink / hekk / corn: start + serve = 2.
+// Lángos: dough + move to plate + one per topping + serve = 3 + toppings. Everything else: start (or pick) + serve = 2.
 const itemTaps = o => o.type === 'langos' ? 3 + o.top.length : 2;
 const orderTaps = order => order.reduce((s, o) => s + (o.done ? 0 : itemTaps(o)), 0);
-// Most taps one order may need on day d: 5 on day 1 (a lángos with 2 toppings), +0.7 a day, up to 18.
-const tapBudget = d => Math.min(18, 5 + 0.7 * (d - 1));
+// Most taps one order may need on day d: 5 on day 1, +0.7 a day, levelling off at 11 around day 10.
+// After that the challenge comes from a bigger menu, not from more taps.
+const tapBudget = d => Math.min(11, 5 + 0.7 * (d - 1));
+function wpick(r, wts) { let x = r() * wts.reduce((a, b) => a + b, 0), k = 0; while (x > wts[k]) { x -= wts[k]; k++; } return k; }
 function rawOrder(d, r) {
   const tops = toppingsFor(d), ex = extrasFor(d), items = [];
   let nL = 1;
   if (ex.length && r() < 0.15) nL = 0;
   else if (d >= 7 && r() < 0.25) nL = 2;
   const maxTop = Math.min(tops.length, d < 3 ? 2 : d < 6 ? 3 : 4);
-  const wts = [1, 3, 4, 3, 2].slice(0, maxTop + 1);
   for (let i = 0; i < nL; i++) {
-    let x = r() * wts.reduce((a, b) => a + b, 0), k = 0;
-    while (x > wts[k]) { x -= wts[k]; k++; }
+    const k = wpick(r, [1, 3, 4, 3, 2].slice(0, maxTop + 1));
     items.push({ type: 'langos', top: shuffle(tops.slice(), r).slice(0, k), done: false });
   }
-  for (const e of shuffle(ex.slice(), r)) {
-    const nEx = items.filter(o => o.type !== 'langos').length;
-    if (nEx < 2 && r() < (nL ? 0.33 : 0.7)) items.push({ type: e, done: false });
+  // extras: pick from different stations; items new today show up more often
+  const groups = {};
+  for (const e of ex) (groups[EXTRAS[e].st] = groups[EXTRAS[e].st] || []).push(e);
+  const keys = shuffle(Object.keys(groups), r);
+  const fresh = keys.findIndex(g => groups[g].some(e => EXTRAS[e].day === d));
+  if (fresh > 0 && r() < 0.6) keys.unshift(keys.splice(fresh, 1)[0]);
+  const nEx = Math.min(keys.length, nL ? wpick(r, [45, 40, 15]) : 1 + wpick(r, [60, 40]));
+  for (let i = 0; i < nEx; i++) {
+    const g = groups[keys[i]], nw = g.filter(e => EXTRAS[e].day === d);
+    items.push({ type: nw.length && r() < 0.5 ? nw[Math.floor(r() * nw.length)] : g[Math.floor(r() * g.length)], done: false });
   }
   if (!items.length) items.push({ type: 'langos', top: [tops[0]], done: false });
   return items;
@@ -297,7 +298,10 @@ function genOrder(d, r = Math.random) {
   for (let i = 0; i < 60; i++) { const o = rawOrder(d, r); if (orderTaps(o) <= tapBudget(d)) return o; }
   return [{ type: 'langos', top: [toppingsFor(d)[0]], done: false }];
 }
-const custCount = d => Math.min(26, 7 + Math.round(d * 1.4));
+// customers, arrival speed and patience also level off around days 10-12
+const custCount = d => Math.min(20, 7 + Math.round(d * 1.3));
+const spawnGap = d => Math.max(4, 9 - d * 0.4);
+const patienceMul = d => Math.max(0.75, 1 - (d - 1) * 0.025);
 function dayGoals(d) {
   const r = srand(d * 977 + 13);
   let sum = 0;
@@ -308,6 +312,47 @@ function dayGoals(d) {
 }
 const locIdx = d => Math.floor((d - 1) / 4) % LOCS.length;
 
+// ---------------------------------------------------------------- kitchen layout
+// Only stations and slots unlocked on this day are laid out, centred in their row.
+let K = null;
+function layoutKitchen() {
+  const k = { st: {} };
+  const nP = 2 + up('plates'), pw = 108, pg = 8, pt = nP * pw + (nP - 1) * pg, px = 4 + (342 - pt) / 2;
+  k.plates = Array.from({ length: nP }, (_, i) => [px + i * (pw + pg), 348, pw, 84]);
+  k.trash = [350, 348, 46, 84];
+  const tops = toppingsFor(level), tw = 60, tg = 5, tt = tops.length * tw + (tops.length - 1) * tg, tx = (W - tt) / 2;
+  k.tops = tops.map((id, i) => ({ id, r: [tx + i * (tw + tg), 440, tw, 80] }));
+  const defs = [
+    ['fry', { n: 2 + up('fryslot'), sw: 58, row: 0 }],
+    ['hekk', { n: 1 + up('hekkslot'), sw: 58, row: 0, open: 'hekk' }],
+    ['coffee', { n: 1, sw: 54, row: 0, open: 'coffee' }],
+    ['cups', { n: 1 + up('cups'), sw: 40, row: 1, open: 'szorp', flavors: ['szorp', 'limo'], fw: 30 }],
+    ['corn', { n: 1 + up('pot'), sw: 48, row: 1, open: 'corn' }],
+    ['ice', { n: 0, sw: 0, row: 1, open: 'ice_van', flavors: ['ice_van', 'ice_choc', 'ice_straw'], fw: 36 }],
+  ];
+  const rows = [[], []];
+  for (const [id, s] of defs) {
+    if (s.open && !isOpen(s.open)) continue;
+    s.fl = (s.flavors || []).filter(f => isOpen(f));
+    s.w = 12 + s.n * s.sw + s.fl.length * (s.fw || 0);
+    rows[s.row].push([id, s]);
+  }
+  const ys = rows[1].length ? [528, 622] : [574];
+  rows.forEach((row, ri) => {
+    if (!row.length) return;
+    const g = 6, tot = row.reduce((a, [, s]) => a + s.w, 0) + g * (row.length - 1), y = ys[ri];
+    let x = (W - tot) / 2;
+    for (const [id, s] of row) {
+      const st = { r: [x, y, s.w, 90], slots: [], flavors: [] };
+      let cx = x + 6;
+      for (const f of s.fl) { st.flavors.push({ id: f, r: [cx, y + 6, s.fw, 70] }); cx += s.fw; }
+      for (let i = 0; i < s.n; i++) { st.slots.push([cx, y + 6, s.sw, 70]); cx += s.sw; }
+      k.st[id] = st; x += s.w + g;
+    }
+  });
+  return k;
+}
+
 // ---------------------------------------------------------------- game state
 let screen = 'title';
 let G = null;
@@ -316,18 +361,19 @@ const mk = n => Array.from({ length: n }, () => ({ s: 'empty', t: 0 }));
 
 function newDayState(spawn) {
   const d = level;
+  K = layoutKitchen();
   return {
     t: 0, earned: 0, served: 0, lost: 0, toSpawn: spawn ? custCount(d) : 0, nextSpawn: 1.2,
     cust: [null, null, null, null], fry: mk(2 + up('fryslot')),
     plates: Array.from({ length: 2 + up('plates') }, () => ({ l: null })),
-    cups: mk(1 + up('cups')), hekk: mk(1 + up('hekkslot')), corn: mk(1 + up('pot')),
+    cups: mk(1 + up('cups')), hekk: mk(1 + up('hekkslot')), corn: mk(1 + up('pot')), coffee: mk(1),
     sel: null, streak: 0, bestStreak: 0, fx: [], parts: [], endT: 0, goals: dayGoals(d),
   };
 }
-G = newDayState(false);
 
-const cookT = k => ({ fry: 5.5 * (1 - 0.2 * up('oil')), hekk: 5 * (1 - 0.2 * up('oil')), corn: 6.5, cups: 2.4 })[k];
-const burnT = k => ({ fry: 8, hekk: 16, corn: 24 })[k];
+const cookT = k => ({ fry: 5.5 * (1 - 0.2 * up('oil')), hekk: 5 * (1 - 0.2 * up('oil')), corn: 6.5, cups: 2.4, coffee: 3 })[k];
+const burnT = k => ({ fry: 8, hekk: 16, corn: 24 })[k]; // drinks and coffee never spoil
+const COOKERS = ['fry', 'hekk', 'corn', 'cups', 'coffee'];
 
 function spawn() {
   const d = level;
@@ -340,7 +386,7 @@ function spawn() {
   G.pending = null;
   const slot = pick(free);
   const nTop = order.reduce((s, o) => s + (o.top ? o.top.length : 0), 0);
-  const pat = (28 + 6 * order.length + 2 * nTop) * (1 + 0.15 * up('umbrella')) * Math.max(0.62, 1 - (d - 1) * 0.025);
+  const pat = (28 + 6 * order.length + 2 * nTop) * (1 + 0.15 * up('umbrella')) * patienceMul(d);
   const fromLeft = slot < 2;
   const kid = Math.random() < 0.18;
   G.cust[slot] = {
@@ -352,9 +398,9 @@ function spawn() {
     },
   };
   G.toSpawn--;
-  const base = Math.max(2.6, 9 - d * 0.4);
-  G.nextSpawn = base * rand(0.6, 1.4);
+  G.nextSpawn = spawnGap(d) * rand(0.6, 1.4);
 }
+G = newDayState(false);
 
 // ---------------------------------------------------------------- sound
 let ac = null;
@@ -404,36 +450,45 @@ updateMute();
 // ---------------------------------------------------------------- food drawing
 function langosPath(x, y, r, seed) {
   ctx.beginPath();
-  for (let i = 0; i <= 28; i++) {
-    const a = i / 28 * Math.PI * 2;
-    const rr2 = r * (1 + 0.07 * Math.sin(3 * a + seed) + 0.04 * Math.sin(7 * a + seed * 2.3));
-    const px = x + Math.cos(a) * rr2, py = y + Math.sin(a) * rr2 * 0.92;
+  for (let i = 0; i <= 32; i++) {
+    const a = i / 32 * Math.PI * 2;
+    const q = r * (1 + 0.06 * Math.sin(3 * a + seed) + 0.035 * Math.sin(7 * a + seed * 2.3) + 0.02 * Math.sin(11 * a + seed));
+    const px = x + Math.cos(a) * q, py = y + Math.sin(a) * q * 0.9;
     i ? ctx.lineTo(px, py) : ctx.moveTo(px, py);
   }
   ctx.closePath();
 }
 function drawLangos(x, y, r, cook = 1, burnt = 0, top = [], seed = 1) {
-  let inner = mix('#f6ead0', '#f4c66a', cook), outer = mix('#e8d6b0', '#cf8a2c', cook);
-  if (burnt > 0) { inner = mix('#f4c66a', '#3b2a1c', burnt); outer = mix('#cf8a2c', '#1d140c', burnt); }
+  const c0 = burnt > 0 ? mix('#f3c46a', '#3a2919', burnt) : mix('#f8eed6', '#f7cd74', cook);
+  const c1 = burnt > 0 ? mix('#c47a22', '#1c130b', burnt) : mix('#e8d4aa', '#c27520', cook);
+  const shine = cook * (1 - burnt);
+  ctx.fillStyle = 'rgba(70,35,0,.2)'; langosPath(x + 1, y + r * 0.09, r, seed); ctx.fill();
   langosPath(x, y, r, seed);
-  const g = ctx.createRadialGradient(x - r * 0.2, y - r * 0.2, r * 0.1, x, y, r * 1.05);
-  g.addColorStop(0, inner); g.addColorStop(1, outer);
+  const g = ctx.createRadialGradient(x - r * 0.25, y - r * 0.3, r * 0.1, x, y, r * 1.1);
+  g.addColorStop(0, c0); g.addColorStop(0.65, mix(burnt > 0 ? '#c47a22' : '#f1c46c', burnt > 0 ? '#2a1d12' : '#dd9a3c', burnt > 0 ? burnt : cook)); g.addColorStop(1, c1);
   ctx.fillStyle = g; ctx.fill();
-  ctx.strokeStyle = 'rgba(90,50,10,.35)'; ctx.lineWidth = Math.max(1, r * 0.05); ctx.stroke();
-  // air bubbles
+  ctx.save(); langosPath(x, y, r, seed); ctx.clip();
+  // puffy rim and the thinner middle
+  ctx.lineWidth = r * 0.18; ctx.strokeStyle = 'rgba(255,238,190,' + (0.12 + 0.2 * shine) + ')';
+  langosPath(x, y, r * 0.88, seed); ctx.stroke();
+  ctx.lineWidth = r * 0.07; ctx.strokeStyle = 'rgba(130,65,10,' + (0.06 + 0.12 * cook) + ')';
+  langosPath(x, y, r * 0.74, seed); ctx.stroke();
+  // blisters
   const rn = srand(seed * 31 + 7);
-  ctx.fillStyle = burnt > 0.5 ? 'rgba(0,0,0,.35)' : 'rgba(160,90,20,' + (0.12 + 0.25 * cook) + ')';
-  for (let i = 0; i < 7; i++) {
-    const a = rn() * 6.28, d = rn() * r * 0.75;
-    ell(x + Math.cos(a) * d, y + Math.sin(a) * d * 0.9, r * (0.07 + rn() * 0.06), r * (0.05 + rn() * 0.05));
-    ctx.fill();
+  for (let i = 0; i < 11; i++) {
+    const a = rn() * 6.28, d = Math.sqrt(rn()) * r * 0.82, px = x + Math.cos(a) * d, py = y + Math.sin(a) * d * 0.9, b = r * (0.04 + rn() * 0.06);
+    ctx.fillStyle = 'rgba(130,60,5,' + 0.28 * cook + ')'; ell(px, py + b * 0.35, b, b * 0.72); ctx.fill();
+    ctx.fillStyle = 'rgba(255,236,185,' + 0.45 * shine + ')'; ell(px - b * 0.15, py - b * 0.1, b * 0.75, b * 0.5); ctx.fill();
   }
+  ctx.fillStyle = 'rgba(255,255,255,' + (0.12 + 0.1 * shine) + ')'; ell(x - r * 0.38, y - r * 0.42, r * 0.3, r * 0.12, -0.5); ctx.fill();
+  ctx.restore();
+  ctx.strokeStyle = 'rgba(110,50,5,.35)'; ctx.lineWidth = Math.max(0.8, r * 0.035); langosPath(x, y, r, seed); ctx.stroke();
   top.forEach((t, i) => drawTopping(t, x, y, r, i));
 }
 function blob(x, y, r, seed) {
   ctx.beginPath();
-  for (let i = 0; i <= 20; i++) {
-    const a = i / 20 * Math.PI * 2, q = r * (1 + 0.12 * Math.sin(4 * a + seed) + 0.06 * Math.sin(9 * a + seed));
+  for (let i = 0; i <= 24; i++) {
+    const a = i / 24 * Math.PI * 2, q = r * (1 + 0.1 * Math.sin(4 * a + seed) + 0.05 * Math.sin(9 * a + seed));
     const px = x + Math.cos(a) * q, py = y + Math.sin(a) * q * 0.9;
     i ? ctx.lineTo(px, py) : ctx.moveTo(px, py);
   }
@@ -441,80 +496,201 @@ function blob(x, y, r, seed) {
 }
 function drawTopping(id, x, y, r, layer) {
   const rn = srand(id.length * 1013 + layer * 71 + 5), k = r / 34;
-  const pt = (m) => { const a = rn() * 6.28, d = Math.sqrt(rn()) * r * m; return [x + Math.cos(a) * d, y + Math.sin(a) * d * 0.88]; };
-  ctx.save();
+  const pt = m => { const a = rn() * 6.28, d = Math.sqrt(rn()) * r * m; return [x + Math.cos(a) * d, y + Math.sin(a) * d * 0.88]; };
+  ctx.save(); ctx.lineCap = 'round';
   switch (id) {
-    case 'garlic':
-      blob(x, y, r * 0.8, 2); ctx.fillStyle = 'rgba(252,247,205,.6)'; ctx.fill();
-      ctx.fillStyle = '#fffbe8';
-      for (let i = 0; i < 18; i++) { const [px, py] = pt(0.75); circle(px, py, 1.3 * k); ctx.fill(); }
-      ctx.fillStyle = '#9bbf5a';
-      for (let i = 0; i < 6; i++) { const [px, py] = pt(0.7); circle(px, py, 1 * k); ctx.fill(); }
+    case 'garlic': {
+      blob(x, y, r * 0.8, 2); ctx.fillStyle = 'rgba(255,246,196,.5)'; ctx.fill();
+      ctx.strokeStyle = 'rgba(255,255,255,.45)'; ctx.lineWidth = 1.6 * k;
+      ctx.beginPath(); ctx.arc(x - 4 * k, y - 3 * k, r * 0.5, 3.6, 4.6); ctx.stroke();
+      for (let i = 0; i < 28; i++) {
+        const [px, py] = pt(0.74); ctx.fillStyle = i % 3 ? '#fbf4d8' : '#efe2b5';
+        rr(px, py, (1.4 + rn() * 1.6) * k, (1.1 + rn() * 0.9) * k, 0.5 * k); ctx.fill();
+      }
+      ctx.fillStyle = '#4f9a34';
+      for (let i = 0; i < 9; i++) { const [px, py] = pt(0.7); ell(px, py, 1.3 * k, 0.8 * k, rn() * 3); ctx.fill(); }
       break;
-    case 'cream':
-      blob(x, y, r * 0.68, 5); ctx.fillStyle = '#fffdf4'; ctx.fill();
-      ctx.strokeStyle = '#e7dcc2'; ctx.lineWidth = 1.5 * k; ctx.stroke();
-      ctx.fillStyle = 'rgba(255,255,255,.9)'; ell(x - r * 0.2, y - r * 0.2, r * 0.18, r * 0.1, -0.5); ctx.fill();
+    }
+    case 'cream': {
+      blob(x, y, r * 0.66, 5);
+      const g = ctx.createRadialGradient(x - r * 0.2, y - r * 0.2, 1, x, y, r * 0.7);
+      g.addColorStop(0, '#ffffff'); g.addColorStop(1, '#f2ead6'); ctx.fillStyle = g; ctx.fill();
+      ctx.strokeStyle = 'rgba(205,190,155,.55)'; ctx.lineWidth = 1.1 * k;
+      ctx.beginPath(); ctx.arc(x + 2 * k, y + 1 * k, r * 0.38, 0.4, 3.9); ctx.stroke();
+      ctx.beginPath(); ctx.arc(x - 2 * k, y, r * 0.2, 2.2, 5.6); ctx.stroke();
+      ctx.fillStyle = 'rgba(255,255,255,.95)'; ell(x - r * 0.22, y - r * 0.24, r * 0.15, r * 0.07, -0.5); ctx.fill();
       break;
+    }
     case 'cheese':
-      ctx.lineCap = 'round';
-      for (let i = 0; i < 46; i++) {
-        const [px, py] = pt(0.78), a = rn() * 6.28, l = (4 + rn() * 4) * k;
-        ctx.strokeStyle = '#d99a1a'; ctx.lineWidth = 3.4 * k;
-        ctx.beginPath(); ctx.moveTo(px, py); ctx.lineTo(px + Math.cos(a) * l, py + Math.sin(a) * l); ctx.stroke();
-        ctx.strokeStyle = '#ffd84a'; ctx.lineWidth = 2.2 * k; ctx.stroke();
+      for (let i = 0; i < 75; i++) {
+        const [px, py] = pt(0.8), a = rn() * Math.PI, l = (3 + rn() * 3.5) * k, bend = (rn() - 0.5) * 1.6 * k;
+        const ex = px + Math.cos(a) * l, ey = py + Math.sin(a) * l, mx = (px + ex) / 2 - Math.sin(a) * bend, my = (py + ey) / 2 + Math.cos(a) * bend;
+        ctx.beginPath(); ctx.moveTo(px, py); ctx.quadraticCurveTo(mx, my, ex, ey);
+        ctx.strokeStyle = '#dba21c'; ctx.lineWidth = 2.1 * k; ctx.stroke();
+        ctx.strokeStyle = '#ffd94f'; ctx.lineWidth = 1.3 * k; ctx.stroke();
+        ctx.strokeStyle = 'rgba(255,246,180,.9)'; ctx.lineWidth = 0.45 * k; ctx.stroke();
       }
       break;
     case 'ham':
-      for (let i = 0; i < 6; i++) {
+      for (let i = 0; i < 7; i++) {
         const [px, py] = pt(0.62);
-        ctx.save(); ctx.translate(px, py); ctx.rotate(rn() * 3);
-        rr(-6 * k, -4.5 * k, 12 * k, 9 * k, 3 * k); ctx.fillStyle = '#ec8b9d'; ctx.fill();
-        ctx.strokeStyle = '#fbd5dc'; ctx.lineWidth = 1.4 * k; ctx.stroke();
+        ctx.save(); ctx.translate(px, py); ctx.rotate(rn() * 3.14);
+        ctx.beginPath(); ctx.moveTo(-8 * k, -3 * k);
+        ctx.quadraticCurveTo(-3 * k, -6 * k, 0, -3 * k); ctx.quadraticCurveTo(4 * k, 0, 8 * k, -3 * k);
+        ctx.lineTo(8 * k, 3 * k); ctx.quadraticCurveTo(4 * k, 6 * k, 0, 3 * k); ctx.quadraticCurveTo(-3 * k, 0, -8 * k, 3 * k); ctx.closePath();
+        ctx.fillStyle = '#e88799'; ctx.fill(); ctx.strokeStyle = '#c9667b'; ctx.lineWidth = 0.7 * k; ctx.stroke();
+        ctx.strokeStyle = 'rgba(255,215,222,.9)'; ctx.lineWidth = 1.2 * k;
+        ctx.beginPath(); ctx.moveTo(-6 * k, 0); ctx.quadraticCurveTo(0, -2 * k, 6 * k, 0); ctx.stroke();
         ctx.restore();
       }
       break;
     case 'onion':
-      for (let i = 0; i < 8; i++) {
-        const [px, py] = pt(0.7);
-        ctx.strokeStyle = '#8e2f86'; ctx.lineWidth = 2 * k; ell(px, py, 5 * k, 4 * k, rn() * 3); ctx.stroke();
-        ctx.strokeStyle = '#d7a6d2'; ctx.lineWidth = 0.9 * k; ell(px, py, 3.4 * k, 2.6 * k, rn() * 3); ctx.stroke();
+      for (let i = 0; i < 9; i++) {
+        const [px, py] = pt(0.7), rot = rn() * 3, s = 0.8 + rn() * 0.4;
+        ctx.strokeStyle = 'rgba(150,45,140,.9)'; ctx.lineWidth = 1.7 * k; ell(px, py, 5.6 * k * s, 4.4 * k * s, rot); ctx.stroke();
+        ctx.strokeStyle = 'rgba(248,222,245,.9)'; ctx.lineWidth = 0.8 * k; ell(px, py, 4.3 * k * s, 3.3 * k * s, rot); ctx.stroke();
       }
       break;
     case 'sausage':
-      for (let i = 0; i < 6; i++) {
+      for (let i = 0; i < 7; i++) {
         const [px, py] = pt(0.62);
-        circle(px, py, 5.2 * k); ctx.fillStyle = '#a3241c'; ctx.fill();
-        circle(px, py, 4 * k); ctx.fillStyle = '#c8473a'; ctx.fill();
-        ctx.fillStyle = '#f0b9a6';
-        for (let j = 0; j < 3; j++) { circle(px + (rn() - 0.5) * 5 * k, py + (rn() - 0.5) * 5 * k, 0.9 * k); ctx.fill(); }
+        ctx.fillStyle = 'rgba(60,10,0,.25)'; circle(px + 0.6 * k, py + 1 * k, 5.4 * k); ctx.fill();
+        circle(px, py, 5.4 * k); ctx.fillStyle = '#87190f'; ctx.fill();
+        const g = ctx.createRadialGradient(px - 1.5 * k, py - 1.5 * k, 0.5, px, py, 4.4 * k);
+        g.addColorStop(0, '#de6a55'); g.addColorStop(1, '#b0362a');
+        circle(px, py, 4.4 * k); ctx.fillStyle = g; ctx.fill();
+        ctx.fillStyle = '#f7d3c4';
+        for (let j = 0; j < 4; j++) { circle(px + (rn() - 0.5) * 5.5 * k, py + (rn() - 0.5) * 5.5 * k, 0.8 * k); ctx.fill(); }
+        ctx.strokeStyle = 'rgba(255,255,255,.45)'; ctx.lineWidth = 0.9 * k;
+        ctx.beginPath(); ctx.arc(px, py, 3.6 * k, 3.6, 4.5); ctx.stroke();
       }
       break;
   }
   ctx.restore();
 }
 function drawFish(x, y, s, cook = 1, burnt = 0) {
-  let c1 = mix('#e9cfc4', '#e0a03c', cook), c2 = mix('#cdb2a8', '#b86f1e', cook);
-  if (burnt > 0) { c1 = mix('#e0a03c', '#3a2a1a', burnt); c2 = mix('#b86f1e', '#1a120a', burnt); }
+  let c1 = mix('#ead5cb', '#f3b650', cook), c2 = mix('#c8aca1', '#b4631a', cook);
+  if (burnt > 0) { c1 = mix('#f3b650', '#3a2a1a', burnt); c2 = mix('#b4631a', '#160f08', burnt); }
   ctx.save(); ctx.translate(x, y); ctx.scale(s, s);
-  ctx.beginPath(); ctx.moveTo(12, 0); ctx.lineTo(22, -8); ctx.lineTo(20, 0); ctx.lineTo(22, 8); ctx.closePath();
+  ctx.fillStyle = 'rgba(70,35,0,.18)'; ell(1, 2.5, 18, 7); ctx.fill();
+  // tail
+  ctx.beginPath(); ctx.moveTo(11, 0); ctx.quadraticCurveTo(17, -3, 23, -9); ctx.quadraticCurveTo(19, 0, 23, 9); ctx.quadraticCurveTo(17, 3, 11, 0);
   ctx.fillStyle = c2; ctx.fill();
-  ell(-1, 0, 15, 8); const g = ctx.createLinearGradient(0, -8, 0, 8); g.addColorStop(0, c1); g.addColorStop(1, c2);
-  ctx.fillStyle = g; ctx.fill(); ctx.strokeStyle = 'rgba(80,40,10,.4)'; ctx.lineWidth = 1; ctx.stroke();
-  ctx.fillStyle = 'rgba(120,60,10,' + (0.1 + 0.3 * cook) + ')';
-  for (let i = 0; i < 9; i++) { circle(-11 + (i * 37 % 23), -4 + (i * 13 % 8), 0.9); ctx.fill(); }
-  circle(-10, -2, 1.6); ctx.fillStyle = '#222'; ctx.fill();
+  // body
+  ctx.beginPath(); ctx.moveTo(-18, 0.5); ctx.bezierCurveTo(-13, -10, 6, -10, 13, -1.5); ctx.lineTo(13, 1.5); ctx.bezierCurveTo(6, 9, -13, 9.5, -18, 0.5);
+  const g = ctx.createLinearGradient(0, -8, 0, 8); g.addColorStop(0, c1); g.addColorStop(1, c2);
+  ctx.fillStyle = g; ctx.fill(); ctx.strokeStyle = 'rgba(90,40,5,.45)'; ctx.lineWidth = 0.8; ctx.stroke();
+  // breadcrumbs
+  const rn = srand(17);
+  for (let i = 0; i < 26; i++) {
+    const px = -15 + rn() * 27, py = (rn() - 0.5) * 11;
+    ctx.fillStyle = rn() < 0.5 ? 'rgba(255,230,160,' + 0.55 * cook + ')' : 'rgba(120,55,5,' + 0.4 * cook + ')';
+    circle(px, py, 0.7 + rn() * 0.6); ctx.fill();
+  }
+  ctx.strokeStyle = 'rgba(90,40,5,.4)'; ctx.lineWidth = 0.8; ctx.beginPath(); ctx.arc(-11, 0, 5, -1, 1); ctx.stroke();
+  circle(-14, -2, 1.8); ctx.fillStyle = '#fff'; ctx.fill(); circle(-14.3, -2, 1); ctx.fillStyle = '#222'; ctx.fill();
+  ctx.fillStyle = 'rgba(255,255,255,' + (0.15 + 0.2 * cook) + ')'; ell(-3, -4.5, 8, 1.6, -0.08); ctx.fill();
+  ctx.restore();
+}
+function drawLemon(x, y, s) {
+  ctx.save(); ctx.translate(x, y); ctx.scale(s, s);
+  ctx.beginPath(); ctx.moveTo(0, 0); ctx.arc(0, 0, 7, Math.PI * 1.05, Math.PI * 1.95); ctx.closePath();
+  ctx.fillStyle = '#f2d11c'; ctx.fill();
+  ctx.beginPath(); ctx.moveTo(0, -0.5); ctx.arc(0, 0, 5.6, Math.PI * 1.08, Math.PI * 1.92); ctx.closePath(); ctx.fillStyle = '#fff3a0'; ctx.fill();
+  ctx.strokeStyle = '#f2d11c'; ctx.lineWidth = 0.7;
+  for (let i = 1; i < 4; i++) { const a = Math.PI * (1.05 + i * 0.225); ctx.beginPath(); ctx.moveTo(0, -0.5); ctx.lineTo(Math.cos(a) * 5.6, Math.sin(a) * 5.6); ctx.stroke(); }
   ctx.restore();
 }
 function drawCorn(x, y, s, cook = 1, over = 0) {
-  ctx.save(); ctx.translate(x, y); ctx.scale(s, s); ctx.rotate(-0.5);
-  ctx.fillStyle = '#7cb342'; ell(9, 3, 12, 5, 0.35); ctx.fill(); ell(9, -3, 12, 5, -0.35); ctx.fill();
-  let c = mix('#f7e7a0', '#f6c21c', cook); if (over > 0) c = mix('#f6c21c', '#9c8a52', over);
-  ell(-3, 0, 14, 7); ctx.fillStyle = c; ctx.fill();
-  ctx.fillStyle = over > 0.5 ? 'rgba(80,60,20,.3)' : 'rgba(200,120,0,.35)';
-  for (let i = -14; i <= 8; i += 4) for (let j = -4; j <= 4; j += 4) {
-    if ((i + 3) * (i + 3) / 196 + j * j / 49 < 0.8) { circle(i, j, 1.1); ctx.fill(); }
+  ctx.save(); ctx.translate(x, y); ctx.scale(s, s); ctx.rotate(-0.45);
+  ctx.fillStyle = 'rgba(60,40,0,.18)'; ell(0, 4, 19, 7); ctx.fill();
+  // husk
+  for (const sgn of [-1, 1]) {
+    ctx.beginPath(); ctx.moveTo(6, 0); ctx.quadraticCurveTo(14, sgn * 10, 23, sgn * 4); ctx.quadraticCurveTo(15, sgn * 3, 6, 0);
+    const g = ctx.createLinearGradient(6, 0, 23, 0); g.addColorStop(0, '#9ccc65'); g.addColorStop(1, '#558b2f');
+    ctx.fillStyle = g; ctx.fill();
   }
+  let kc = mix('#f7eab0', '#f9c623', cook); if (over > 0) kc = mix('#f9c623', '#a89656', over);
+  ctx.save(); rr(-18, -7.5, 28, 15, 7.5); ctx.clip();
+  ctx.fillStyle = mix('#e6d08a', '#d99a10', cook); ctx.fillRect(-18, -8, 28, 16);
+  for (let ri = 0; ri < 5; ri++) for (let i = -18 + (ri % 2) * 1.7; i < 10; i += 3.4) {
+    rr(i, -7.3 + ri * 3.1, 2.9, 2.7, 1.2); ctx.fillStyle = kc; ctx.fill();
+  }
+  const g = ctx.createLinearGradient(0, -8, 0, 8);
+  g.addColorStop(0, 'rgba(255,255,255,.35)'); g.addColorStop(0.45, 'rgba(255,255,255,0)'); g.addColorStop(1, 'rgba(120,70,0,.3)');
+  ctx.fillStyle = g; ctx.fillRect(-18, -8, 28, 16);
+  ctx.restore();
+  ctx.restore();
+}
+const DRINK_COL = { szorp: ['#f0436f', '#a80f3b'], limo: ['#fff19a', '#f2c42c'] };
+function drawGlass(x, y, s, flavor, fill = 1) {
+  ctx.save(); ctx.translate(x, y); ctx.scale(s, s);
+  const glass = () => { ctx.beginPath(); ctx.moveTo(-11, -15); ctx.lineTo(11, -15); ctx.lineTo(8.5, 16); ctx.quadraticCurveTo(0, 18, -8.5, 16); ctx.closePath(); };
+  ctx.fillStyle = 'rgba(0,0,0,.12)'; ell(0, 17, 10, 2.5); ctx.fill();
+  glass(); ctx.fillStyle = 'rgba(235,248,252,.55)'; ctx.fill();
+  if (fill > 0 && flavor) {
+    const [a, b] = DRINK_COL[flavor], top = 16 - 28 * fill;
+    ctx.save(); glass(); ctx.clip();
+    const g = ctx.createLinearGradient(0, top, 0, 17); g.addColorStop(0, a); g.addColorStop(1, b);
+    ctx.fillStyle = g; ctx.fillRect(-12, top, 24, 34);
+    ctx.fillStyle = 'rgba(255,255,255,.45)'; ctx.fillRect(-12, top, 24, 1.4);
+    if (fill > 0.6) { ctx.fillStyle = 'rgba(255,255,255,.4)'; rr(-7, top + 3, 6, 6, 1.5); ctx.fill(); rr(1, top + 5, 6, 6, 1.5); ctx.fill(); }
+    ctx.fillStyle = 'rgba(255,255,255,.55)';
+    for (let i = 0; i < 4; i++) { circle(-4 + i * 3, 13 - ((animT * 9 + i * 7) % Math.max(1, 26 * fill)), 0.8); ctx.fill(); }
+    ctx.restore();
+  }
+  ctx.strokeStyle = 'rgba(130,160,175,.9)'; ctx.lineWidth = 1.2; glass(); ctx.stroke();
+  ctx.strokeStyle = 'rgba(255,255,255,.8)'; ctx.lineWidth = 1.6; ctx.beginPath(); ctx.moveTo(-8.5, -11); ctx.lineTo(-6.5, 12); ctx.stroke();
+  if (fill >= 1 && flavor) {
+    ctx.lineWidth = 2.6; ctx.strokeStyle = '#fff'; ctx.beginPath(); ctx.moveTo(3, -10); ctx.lineTo(9, -24); ctx.stroke();
+    ctx.strokeStyle = flavor === 'limo' ? '#3bb273' : '#e53950'; ctx.lineWidth = 2.6; ctx.setLineDash([2.5, 2.5]); ctx.stroke(); ctx.setLineDash([]);
+    if (flavor === 'limo') drawLemon(-7, -15, 0.85);
+    else { ctx.fillStyle = '#c2185b'; for (const [px, py] of [[-8, -16], [-6, -18], [-10, -18], [-8, -20]]) { circle(px, py, 1.9); ctx.fill(); } }
+  }
+  ctx.restore();
+}
+function drawCoffee(x, y, s, steam = true) {
+  ctx.save(); ctx.translate(x, y); ctx.scale(s, s);
+  ell(0, 13, 17, 5); ctx.fillStyle = '#ffffff'; ctx.fill(); ctx.strokeStyle = '#c9d3da'; ctx.lineWidth = 1; ctx.stroke();
+  ctx.strokeStyle = '#f4f6f7'; ctx.lineWidth = 3.2; ctx.beginPath(); ctx.arc(11, 2, 5, -1.2, 1.4); ctx.stroke();
+  ctx.strokeStyle = '#c9d3da'; ctx.lineWidth = 0.8; ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(-11, -5); ctx.lineTo(11, -5); ctx.bezierCurveTo(11, 8, 7, 12, 0, 12); ctx.bezierCurveTo(-7, 12, -11, 8, -11, -5);
+  const g = ctx.createLinearGradient(-11, 0, 11, 0); g.addColorStop(0, '#ffffff'); g.addColorStop(1, '#dfe6ea');
+  ctx.fillStyle = g; ctx.fill(); ctx.strokeStyle = '#c3ced5'; ctx.stroke();
+  ell(0, -5, 11, 3.2); ctx.fillStyle = '#fff'; ctx.fill(); ctx.stroke();
+  ell(0, -4.8, 9.5, 2.5); ctx.fillStyle = '#c8894a'; ctx.fill();
+  ell(0.5, -4.6, 6, 1.5); ctx.fillStyle = '#7a4520'; ctx.fill();
+  if (steam) {
+    ctx.strokeStyle = 'rgba(255,255,255,.75)'; ctx.lineWidth = 1.4;
+    for (let i = -1; i <= 1; i += 2) {
+      ctx.beginPath();
+      for (let j = 0; j <= 10; j++) { const yy = -9 - j * 1.2, xx = i * 3 + Math.sin(j * 0.7 + animT * 4 + i) * 1.8; j ? ctx.lineTo(xx, yy) : ctx.moveTo(xx, yy); }
+      ctx.stroke();
+    }
+  }
+  ctx.restore();
+}
+const ICE_COL = { ice_van: ['#fffaf0', '#f1dfae'], ice_choc: ['#8a5532', '#4b2712'], ice_straw: ['#ffb1c8', '#ec5a86'] };
+function drawIce(x, y, s, id) {
+  ctx.save(); ctx.translate(x, y); ctx.scale(s, s);
+  ctx.fillStyle = 'rgba(0,0,0,.12)'; ell(1, 22, 8, 2); ctx.fill();
+  rr(-2.6, 7, 5.2, 15, 2.6); ctx.fillStyle = '#e8c58f'; ctx.fill(); ctx.strokeStyle = '#c69b5d'; ctx.lineWidth = 0.8; ctx.stroke();
+  const [a, b] = ICE_COL[id];
+  rr(-10, -19, 20, 30, 9.5);
+  const g = ctx.createLinearGradient(-10, 0, 10, 0); g.addColorStop(0, a); g.addColorStop(1, b);
+  ctx.fillStyle = g; ctx.fill(); ctx.strokeStyle = 'rgba(0,0,0,.15)'; ctx.stroke();
+  if (id === 'ice_choc') {
+    ctx.strokeStyle = '#a8724b'; ctx.lineWidth = 1.3; ctx.beginPath();
+    for (let i = 0; i < 4; i++) { ctx.moveTo(-9, -12 + i * 6); ctx.quadraticCurveTo(0, -15 + i * 6, 9, -10 + i * 6); }
+    ctx.stroke();
+  } else if (id === 'ice_straw') {
+    ctx.fillStyle = 'rgba(255,240,180,.9)';
+    for (const [px, py] of [[-4, -12], [3, -8], [-2, -3], [5, 1], [-5, 4], [1, 6], [4, -14]]) { ell(px, py, 0.8, 1.2); ctx.fill(); }
+  } else {
+    ctx.fillStyle = 'rgba(70,40,20,.55)';
+    for (const [px, py] of [[-3, -10], [4, -6], [-1, 0], [3, 5], [-5, 3]]) { circle(px, py, 0.6); ctx.fill(); }
+  }
+  ctx.fillStyle = 'rgba(255,255,255,.5)'; rr(-7, -15, 3.2, 20, 1.6); ctx.fill();
   ctx.restore();
 }
 function drawIcon(id, x, y, s) {
@@ -522,58 +698,69 @@ function drawIcon(id, x, y, s) {
   ctx.save(); ctx.translate(x, y); ctx.scale(k, k);
   switch (id) {
     case 'langos': drawLangos(0, 2, 17, 1, 0, [], 3); break;
-    case 'garlic':
+    case 'dough': {
+      ctx.fillStyle = 'rgba(0,0,0,.12)'; ell(0, 11, 16, 4); ctx.fill();
+      ell(0, 4, 16, 11); const g = ctx.createRadialGradient(-5, -1, 1, 0, 4, 17); g.addColorStop(0, '#fffaf0'); g.addColorStop(1, '#ead9b4');
+      ctx.fillStyle = g; ctx.fill(); break;
+    }
+    case 'garlic': {
       ctx.beginPath(); ctx.moveTo(0, -16); ctx.quadraticCurveTo(3, -8, 12, -3); ctx.bezierCurveTo(19, 5, 12, 15, 0, 15);
       ctx.bezierCurveTo(-12, 15, -19, 5, -12, -3); ctx.quadraticCurveTo(-3, -8, 0, -16);
-      ctx.fillStyle = '#f8f3e6'; ctx.fill(); ctx.strokeStyle = '#bdb090'; ctx.lineWidth = 2; ctx.stroke();
-      ctx.beginPath(); ctx.moveTo(0, -8); ctx.quadraticCurveTo(-5, 3, 0, 14); ctx.moveTo(-6, -4); ctx.quadraticCurveTo(-12, 5, -7, 13);
-      ctx.moveTo(6, -4); ctx.quadraticCurveTo(12, 5, 7, 13); ctx.lineWidth = 1.2; ctx.stroke();
+      const g = ctx.createRadialGradient(-5, 0, 1, 0, 4, 18); g.addColorStop(0, '#ffffff'); g.addColorStop(1, '#e9dfc4');
+      ctx.fillStyle = g; ctx.fill(); ctx.strokeStyle = '#c4b48c'; ctx.lineWidth = 1.5; ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(0, -8); ctx.quadraticCurveTo(-4, 3, 0, 14); ctx.moveTo(-6, -4); ctx.quadraticCurveTo(-12, 5, -7, 13);
+      ctx.moveTo(6, -4); ctx.quadraticCurveTo(12, 5, 7, 13); ctx.lineWidth = 1; ctx.stroke();
+      ctx.strokeStyle = '#a08a5c'; ctx.lineWidth = 1.2; ctx.beginPath(); ctx.moveTo(-4, 16); ctx.lineTo(-5, 19); ctx.moveTo(0, 16); ctx.lineTo(0, 19.5); ctx.moveTo(4, 16); ctx.lineTo(5, 19); ctx.stroke();
       break;
-    case 'cream':
-      ctx.beginPath(); ctx.moveTo(-14, -8); ctx.lineTo(14, -8); ctx.lineTo(11, 16); ctx.lineTo(-11, 16); ctx.closePath();
-      ctx.fillStyle = '#fff'; ctx.fill(); ctx.strokeStyle = '#9fb0c4'; ctx.lineWidth = 1.5; ctx.stroke();
-      ctx.fillStyle = '#2d6cdf'; ctx.fillRect(-13, 0, 26, 7);
-      ell(0, -8, 14, 4); ctx.fillStyle = '#fffdf3'; ctx.fill(); ctx.stroke();
-      ell(0, -12, 7, 4); ctx.fillStyle = '#fffdf3'; ctx.fill();
+    }
+    case 'cream': {
+      ctx.beginPath(); ctx.moveTo(-14, -6); ctx.lineTo(14, -6); ctx.lineTo(11, 17); ctx.lineTo(-11, 17); ctx.closePath();
+      const g = ctx.createLinearGradient(-14, 0, 14, 0); g.addColorStop(0, '#ffffff'); g.addColorStop(1, '#dde5ee');
+      ctx.fillStyle = g; ctx.fill(); ctx.strokeStyle = '#a9b8c8'; ctx.lineWidth = 1.2; ctx.stroke();
+      ctx.fillStyle = '#2d6cdf'; ctx.beginPath(); ctx.moveTo(-13, 1); ctx.lineTo(13, 1); ctx.lineTo(12.2, 8); ctx.lineTo(-12.2, 8); ctx.closePath(); ctx.fill();
+      ell(0, -6, 14, 4); ctx.fillStyle = '#fffdf6'; ctx.fill(); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(-8, -7); ctx.quadraticCurveTo(-6, -15, 0, -13); ctx.quadraticCurveTo(6, -16, 8, -7); ctx.closePath();
+      ctx.fillStyle = '#fffdf6'; ctx.fill(); ctx.strokeStyle = '#e2dccb'; ctx.lineWidth = 0.8; ctx.stroke();
       break;
-    case 'cheese':
-      ctx.beginPath(); ctx.moveTo(-17, -2); ctx.lineTo(16, -12); ctx.lineTo(16, 10); ctx.lineTo(-17, 10); ctx.closePath();
-      ctx.fillStyle = '#ffd23f'; ctx.fill(); ctx.strokeStyle = '#c98a12'; ctx.lineWidth = 2; ctx.stroke();
-      ctx.fillStyle = '#e8ae20'; circle(-4, 4, 3); ctx.fill(); circle(8, -1, 2.5); ctx.fill(); circle(10, 6, 2); ctx.fill();
+    }
+    case 'cheese': {
+      ctx.beginPath(); ctx.moveTo(-17, -1); ctx.lineTo(15, -13); ctx.lineTo(17, -11); ctx.lineTo(17, 11); ctx.lineTo(-17, 11); ctx.closePath();
+      const g = ctx.createLinearGradient(0, -13, 0, 11); g.addColorStop(0, '#ffe680'); g.addColorStop(1, '#f6b81c');
+      ctx.fillStyle = g; ctx.fill(); ctx.strokeStyle = '#c98a12'; ctx.lineWidth = 1.5; ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(-17, -1); ctx.lineTo(17, -1); ctx.strokeStyle = 'rgba(201,138,18,.5)'; ctx.stroke();
+      ctx.fillStyle = '#e3a51c'; ell(-6, 5, 3, 2.5); ctx.fill(); ell(7, 3, 2.5, 2); ctx.fill(); ell(11, 8, 1.8, 1.5); ctx.fill(); ell(4, -6, 2, 1.2); ctx.fill();
       break;
-    case 'ham':
-      ell(0, 0, 18, 13); ctx.fillStyle = '#fff1f1'; ctx.fill();
-      ell(-1, 1, 15, 10.5); ctx.fillStyle = '#ee8a9d'; ctx.fill();
-      ell(-4, -2, 5, 3); ctx.fillStyle = '#f6b8c4'; ctx.fill();
+    }
+    case 'ham': {
+      ell(0, 0, 18, 13); ctx.fillStyle = '#fff4f2'; ctx.fill(); ctx.strokeStyle = '#efc9c9'; ctx.lineWidth = 1; ctx.stroke();
+      ell(-1, 1, 15, 10.5); const g = ctx.createRadialGradient(-5, -3, 1, 0, 0, 16); g.addColorStop(0, '#f7b0be'); g.addColorStop(1, '#e27890');
+      ctx.fillStyle = g; ctx.fill();
+      ctx.strokeStyle = 'rgba(255,225,230,.8)'; ctx.lineWidth = 1.2; ctx.beginPath(); ctx.moveTo(-10, 2); ctx.quadraticCurveTo(-2, -5, 9, 1); ctx.stroke();
       break;
-    case 'onion':
-      circle(0, 3, 14); ctx.fillStyle = '#8e2f86'; ctx.fill();
-      ctx.strokeStyle = '#d7a6d2'; ctx.lineWidth = 1.5; circle(0, 3, 10); ctx.stroke(); circle(0, 3, 5.5); ctx.stroke();
-      ctx.strokeStyle = '#6aa84f'; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(0, -11); ctx.lineTo(2, -18); ctx.stroke();
+    }
+    case 'onion': {
+      circle(0, 3, 14); const g = ctx.createRadialGradient(-4, -1, 1, 0, 3, 15); g.addColorStop(0, '#b44fa6'); g.addColorStop(1, '#6e1f66');
+      ctx.fillStyle = g; ctx.fill();
+      ctx.strokeStyle = 'rgba(240,200,235,.9)'; ctx.lineWidth = 1.3; circle(0, 3, 10); ctx.stroke(); circle(0, 3, 6); ctx.stroke(); circle(0, 3, 2.5); ctx.stroke();
+      ctx.strokeStyle = '#6aa84f'; ctx.lineWidth = 2.5; ctx.beginPath(); ctx.moveTo(0, -10); ctx.quadraticCurveTo(1, -15, 4, -18); ctx.stroke();
       break;
-    case 'sausage':
-      ctx.save(); ctx.rotate(-0.35); rr(-18, -7, 30, 14, 7); ctx.fillStyle = '#a3241c'; ctx.fill(); ctx.restore();
-      circle(12, 6, 7); ctx.fillStyle = '#a3241c'; ctx.fill(); circle(12, 6, 5.5); ctx.fillStyle = '#c8473a'; ctx.fill();
-      ctx.fillStyle = '#f0b9a6'; circle(10, 5, 1); ctx.fill(); circle(14, 8, 1); ctx.fill(); circle(13, 3, 1); ctx.fill();
+    }
+    case 'sausage': {
+      ctx.save(); ctx.rotate(-0.35); rr(-19, -7, 30, 14, 7);
+      const g = ctx.createLinearGradient(0, -7, 0, 7); g.addColorStop(0, '#c43a2c'); g.addColorStop(1, '#7c1810');
+      ctx.fillStyle = g; ctx.fill();
+      ctx.strokeStyle = 'rgba(255,255,255,.35)'; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.moveTo(-14, -4); ctx.lineTo(6, -4); ctx.stroke();
+      ctx.restore();
+      circle(12, 6, 7.5); ctx.fillStyle = '#87190f'; ctx.fill();
+      circle(12, 6, 6); ctx.fillStyle = '#cf5444'; ctx.fill();
+      ctx.fillStyle = '#f7d3c4'; circle(10, 5, 1); ctx.fill(); circle(14, 8, 1); ctx.fill(); circle(13, 3, 0.9); ctx.fill(); circle(10, 9, 0.8); ctx.fill();
       break;
-    case 'drink':
-      ctx.strokeStyle = '#fff'; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(4, -12); ctx.lineTo(11, -21); ctx.stroke();
-      ctx.beginPath(); ctx.moveTo(-11, -13); ctx.lineTo(11, -13); ctx.lineTo(8, 17); ctx.lineTo(-8, 17); ctx.closePath();
-      ctx.fillStyle = 'rgba(255,255,255,.7)'; ctx.fill();
-      ctx.beginPath(); ctx.moveTo(-10, -7); ctx.lineTo(10, -7); ctx.lineTo(8, 17); ctx.lineTo(-8, 17); ctx.closePath();
-      ctx.fillStyle = '#d81b4a'; ctx.fill();
-      ctx.fillStyle = 'rgba(255,255,255,.55)'; ctx.fillRect(-6, -4, 5, 5); ctx.fillRect(1, 1, 5, 5);
-      ctx.strokeStyle = '#9aa'; ctx.lineWidth = 1.2; ctx.beginPath(); ctx.moveTo(-11, -13); ctx.lineTo(11, -13); ctx.lineTo(8, 17); ctx.lineTo(-8, 17); ctx.closePath(); ctx.stroke();
-      break;
-    case 'hekk':
-      drawFish(-2, 0, 1.05);
-      ctx.beginPath(); ctx.moveTo(4, 16); ctx.arc(4, 16, 8, Math.PI, Math.PI * 1.5); ctx.closePath(); ctx.fillStyle = '#f7e03c'; ctx.fill();
-      break;
+    }
+    case 'szorp': case 'limo': drawGlass(0, 1, 1.05, id, 1); break;
+    case 'coffee': drawCoffee(0, 3, 1.1, false); break;
+    case 'hekk': drawFish(-2, 0, 1.05); drawLemon(5, 15, 1); break;
     case 'corn': drawCorn(0, 0, 1.1); break;
-    case 'dough':
-      ell(0, 5, 17, 12); ctx.fillStyle = '#f3e6c8'; ctx.fill(); ctx.strokeStyle = '#d9c69c'; ctx.lineWidth = 1.5; ctx.stroke();
-      ell(-5, 0, 6, 3); ctx.fillStyle = '#fff8e8'; ctx.fill();
-      break;
+    case 'ice_van': case 'ice_choc': case 'ice_straw': drawIce(0, -1, 0.95, id); break;
   }
   ctx.restore();
 }
@@ -777,180 +964,183 @@ function drawCounter() {
 }
 
 // ---------------------------------------------------------------- kitchen drawing
-function steel(r, rad = 10) {
-  rr(r[0], r[1], r[2], r[3], rad);
-  const g = ctx.createLinearGradient(0, r[1], 0, r[1] + r[3]);
-  g.addColorStop(0, '#dfe5ea'); g.addColorStop(1, '#aeb8c1');
-  ctx.fillStyle = g; ctx.fill(); ctx.strokeStyle = '#87939e'; ctx.lineWidth = 2; ctx.stroke();
+const LABELS = { fry: 'LÁNGOS', hekk: 'HEKK', coffee: 'KÁVÉ', cups: 'ITALOK', corn: 'KUKORICA', ice: 'JÉGKRÉM' };
+function panel(r, fill = '#f8fafb', stroke = '#d7dfe4', rad = 12) {
+  ctx.save(); ctx.shadowColor = 'rgba(40,60,70,.16)'; ctx.shadowBlur = 6; ctx.shadowOffsetY = 2;
+  rr(r[0], r[1], r[2], r[3], rad); ctx.fillStyle = fill; ctx.fill(); ctx.restore();
+  ctx.strokeStyle = stroke; ctx.lineWidth = 1.2; rr(r[0], r[1], r[2], r[3], rad); ctx.stroke();
 }
-function selGlow(r) {
+function selGlow(r, rad = 12) {
   ctx.save(); ctx.shadowColor = '#ffe14d'; ctx.shadowBlur = 12;
-  ctx.strokeStyle = '#ffd400'; ctx.lineWidth = 4; rr(r[0] - 1, r[1] - 1, r[2] + 2, r[3] + 2, 10); ctx.stroke();
+  ctx.strokeStyle = '#ffcc00'; ctx.lineWidth = 3.5; rr(r[0] - 1, r[1] - 1, r[2] + 2, r[3] + 2, rad); ctx.stroke();
   ctx.restore();
 }
-function lockOver(r, day) {
-  ctx.fillStyle = 'rgba(70,60,50,.55)'; rr(r[0], r[1], r[2], r[3], 10); ctx.fill();
-  const cx = r[0] + r[2] / 2, cy = r[1] + r[3] / 2 - 6;
-  ctx.fillStyle = '#ddd'; rr(cx - 8, cy - 2, 16, 12, 2); ctx.fill();
-  ctx.strokeStyle = '#ddd'; ctx.lineWidth = 2.5; ctx.beginPath(); ctx.arc(cx, cy - 2, 5, Math.PI, 0); ctx.stroke();
-  if (day) text('Day ' + day, cx, cy + 22, 11, '#fff');
-}
 function ring(cx, cy, r, f, col) {
-  ctx.strokeStyle = 'rgba(0,0,0,.2)'; ctx.lineWidth = 5; circle(cx, cy, r); ctx.stroke();
-  ctx.strokeStyle = col; ctx.beginPath(); ctx.arc(cx, cy, r, -Math.PI / 2, -Math.PI / 2 + f * Math.PI * 2); ctx.stroke();
+  ctx.strokeStyle = 'rgba(0,0,0,.12)'; ctx.lineWidth = 3.5; circle(cx, cy, r); ctx.stroke();
+  ctx.strokeStyle = col; ctx.lineCap = 'round'; ctx.beginPath(); ctx.arc(cx, cy, r, -Math.PI / 2, -Math.PI / 2 + f * Math.PI * 2); ctx.stroke(); ctx.lineCap = 'butt';
 }
 const isSel = (k, i) => G.sel && G.sel.k === k && G.sel.i === i;
 const dragging = (k, i) => drag && drag.moved && drag.t.k === k && drag.t.i === i;
+const mid = r => [r[0] + r[2] / 2, r[1] + r[3] / 2];
 
 function drawKitchen() {
-  // wall tiles
   ctx.fillStyle = '#eef3f1'; ctx.fillRect(0, 342, W, BH - 342);
-  ctx.strokeStyle = '#d6e2df'; ctx.lineWidth = 1;
-  for (let y = 342; y < BH; y += 24) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke(); }
-  for (let x = 0; x < W; x += 24) { ctx.beginPath(); ctx.moveTo(x, 342); ctx.lineTo(x, BH); ctx.stroke(); }
-  ctx.fillStyle = 'rgba(0,0,0,.12)'; ctx.fillRect(0, 342, W, 5);
-  const d = level;
+  ctx.strokeStyle = 'rgba(190,208,204,.45)'; ctx.lineWidth = 1;
+  for (let y = 342; y < BH; y += 30) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke(); }
+  for (let x = 15; x < W; x += 30) { ctx.beginPath(); ctx.moveTo(x, 342); ctx.lineTo(x, BH); ctx.stroke(); }
+  const g = ctx.createLinearGradient(0, 342, 0, 352); g.addColorStop(0, 'rgba(0,0,0,.16)'); g.addColorStop(1, 'rgba(0,0,0,0)');
+  ctx.fillStyle = g; ctx.fillRect(0, 342, W, 10);
 
-  // plates
-  for (let i = 0; i < 3; i++) {
-    const r = R.plate(i), p = G.plates[i];
-    rr(r[0], r[1], r[2], r[3], 12); ctx.fillStyle = '#d9a86a'; ctx.fill(); ctx.strokeStyle = '#a7743d'; ctx.lineWidth = 2; ctx.stroke();
-    const cx = r[0] + 50, cy = r[1] + r[3] / 2;
-    ell(cx, cy + 2, 42, 38); ctx.fillStyle = 'rgba(0,0,0,.12)'; ctx.fill();
-    ell(cx, cy, 42, 38); ctx.fillStyle = '#fbfbfb'; ctx.fill(); ctx.strokeStyle = '#d5dde2'; ctx.lineWidth = 2; ctx.stroke();
-    ell(cx, cy, 32, 28); ctx.strokeStyle = '#e8eef1'; ctx.stroke();
-    if (!p) { lockOver(r); continue; }
-    if (p.l) {
-      ctx.globalAlpha = dragging('plate', i) ? 0.35 : 1;
-      drawLangos(cx, cy, 33, 1, 0, p.l.top, p.l.seed);
-      ctx.globalAlpha = 1;
-      // toppings added so far
-      const lx = r[0] + r[2] - 13;
-      ctx.fillStyle = 'rgba(255,255,255,.55)'; rr(lx - 10, r[1] + 4, 20, r[3] - 8, 8); ctx.fill();
-      p.l.top.forEach((t, j) => drawIcon(t, lx, r[1] + r[3] - 15 - j * 19, 16));
-      if (isSel('plate', i)) selGlow(r);
-    }
-  }
-  // toppings
-  const tops = toppingsFor(d);
-  TOPPINGS.forEach((t, i) => {
-    const r = R.top(i);
-    rr(r[0], r[1], r[2], r[3], 10); ctx.fillStyle = '#fff'; ctx.fill(); ctx.strokeStyle = '#c3ccd3'; ctx.lineWidth = 2; ctx.stroke();
-    const pressed = flash.top === i && flash.t > 0;
-    drawIcon(t.id, r[0] + r[2] / 2, r[1] + 32 + (pressed ? 2 : 0), pressed ? 38 : 42);
-    text(t.name, r[0] + r[2] / 2, r[1] + r[3] - 12, t.name.length > 8 ? 10 : 11, '#4a2c12');
-    if (!tops.includes(t.id)) lockOver(r, t.day);
+  K.plates.forEach((r, i) => drawPlate(r, G.plates[i], i));
+  drawTrash(K.trash);
+  K.tops.forEach((t, i) => {
+    const r = t.r, tp = TOPPINGS.find(x => x.id === t.id), pressed = flash.top === t.id && flash.t > 0;
+    panel(r, '#ffffff');
+    drawIcon(t.id, r[0] + r[2] / 2, r[1] + 32 + (pressed ? 2 : 0), pressed ? 36 : 40);
+    text(tp.name, r[0] + r[2] / 2, r[1] + r[3] - 11, tp.name.length > 8 ? 9.5 : 10.5, '#6b4a2a');
   });
-  // dough crate
-  crate(R.dough, '#b98548', 'dough');
-  // lángos fryer
-  steel(R.fryer);
-  for (let i = 0; i < 3; i++) {
-    const r = R.fry(i), s = G.fry[i], cx = r[0] + r[2] / 2, cy = r[1] + r[3] / 2;
-    circle(cx, cy, 27); ctx.fillStyle = '#4a4f55'; ctx.fill();
-    circle(cx, cy, 24); ctx.fillStyle = s ? '#c98d2b' : '#6d6f72'; ctx.fill();
-    if (!s) { lockOver(r); continue; }
-    oilBubbles(cx, cy, 20, s.s === 'cook' || s.s === 'done');
-    drawSlotFood('fry', s, cx, cy);
-  }
-  // drinks
-  const drinkOpen = isOpen('drink');
-  steel(R.disp);
-  rr(R.disp[0] + 8, R.disp[1] + 4, R.disp[2] - 16, 14, 6); ctx.fillStyle = '#d81b4a'; ctx.fill();
-  text('SZÖRP', R.disp[0] + R.disp[2] / 2, R.disp[1] + 11.5, 10, '#fff');
-  for (let i = 0; i < 2; i++) {
-    const r = R.cup(i), s = G.cups[i], cx = r[0] + r[2] / 2;
-    ctx.fillStyle = '#5d6670'; ctx.fillRect(cx - 4, r[1] - 1, 8, 9);
-    if (!drinkOpen) continue;
-    if (!s) { lockOver(r); continue; }
-    if (s.s === 'empty') { ctx.globalAlpha = 0.35; drawIcon('drink', cx, r[1] + 38, 36); ctx.globalAlpha = 1; }
-    else {
-      if (s.s === 'cook') {
-        const f = s.t / cookT('cups');
-        ctx.fillStyle = '#d81b4a'; ctx.fillRect(cx - 1.5, r[1] + 8, 3, 30 - f * 10);
-        ctx.save(); ctx.beginPath(); ctx.rect(r[0], r[1] + 50 - 30 * f, r[2], 60); ctx.clip();
-        drawIcon('drink', cx, r[1] + 38, 36); ctx.restore();
-        ctx.globalAlpha = 0.3; drawIcon('drink', cx, r[1] + 38, 36); ctx.globalAlpha = 1;
-      } else {
-        ctx.globalAlpha = dragging('cups', i) ? 0.35 : 1; drawIcon('drink', cx, r[1] + 38, 36); ctx.globalAlpha = 1;
-        if (isSel('cups', i)) selGlow(r);
-      }
-    }
-  }
-  if (!drinkOpen) lockOver(R.disp, EXTRAS.drink.day);
-  // fish crate + hekk fryer
-  const hekkOpen = isOpen('hekk');
-  crate(R.fish, '#5b8fb0', 'hekk');
-  steel(R.hekkF);
-  for (let i = 0; i < 2; i++) {
-    const r = R.hekk(i), s = G.hekk[i], cx = r[0] + r[2] / 2, cy = r[1] + r[3] / 2;
-    rr(r[0] + 2, r[1] + 4, r[2] - 4, r[3] - 8, 8); ctx.fillStyle = '#4a4f55'; ctx.fill();
-    rr(r[0] + 5, r[1] + 7, r[2] - 10, r[3] - 14, 6); ctx.fillStyle = s && hekkOpen ? '#c98d2b' : '#6d6f72'; ctx.fill();
-    if (!hekkOpen) continue;
-    if (!s) { lockOver(r); continue; }
-    oilBubbles(cx, cy, 18, s.s === 'cook' || s.s === 'done');
-    drawSlotFood('hekk', s, cx, cy);
-  }
-  if (!hekkOpen) { lockOver(R.fish, EXTRAS.hekk.day); lockOver(R.hekkF); }
-  // corn pot
-  const cornOpen = isOpen('corn');
-  steel(R.pot, 14);
-  ell(R.pot[0] + R.pot[2] / 2, R.pot[1] + 40, 56, 32); ctx.fillStyle = '#5a6168'; ctx.fill();
-  ell(R.pot[0] + R.pot[2] / 2, R.pot[1] + 40, 52, 28); ctx.fillStyle = cornOpen ? '#8fcbe0' : '#777'; ctx.fill();
-  if (cornOpen) {
-    for (let i = 0; i < 2; i++) {
-      const r = R.corn(i), s = G.corn[i], cx = r[0] + r[2] / 2, cy = r[1] + r[3] / 2 - 2;
-      if (!s) { ctx.globalAlpha = 0.6; lockOver([r[0] + 6, r[1] + 10, r[2] - 12, r[3] - 22]); ctx.globalAlpha = 1; continue; }
-      if (s.s === 'empty') { ctx.globalAlpha = 0.25; drawCorn(cx, cy, 1.1, 0); ctx.globalAlpha = 1; }
-      else drawSlotFood('corn', s, cx, cy);
-    }
-  } else lockOver(R.pot, EXTRAS.corn.day);
-  // trash
-  const t = R.trash;
-  rr(t[0] + 6, t[1] + 16, t[2] - 12, t[3] - 20, 6); ctx.fillStyle = '#3f8f4a'; ctx.fill();
-  rr(t[0] + 2, t[1] + 8, t[2] - 4, 10, 4); ctx.fillStyle = '#2f6f38'; ctx.fill();
-  ctx.fillRect(t[0] + t[2] / 2 - 6, t[1] + 3, 12, 6);
-  ctx.strokeStyle = 'rgba(255,255,255,.5)'; ctx.lineWidth = 2;
-  for (let i = 0; i < 3; i++) { ctx.beginPath(); ctx.moveTo(t[0] + 14 + i * 10, t[1] + 26); ctx.lineTo(t[0] + 14 + i * 10, t[1] + 68); ctx.stroke(); }
-  if (G.sel) { ctx.strokeStyle = 'rgba(255,212,0,' + (0.5 + Math.sin(animT * 6) * 0.3) + ')'; ctx.lineWidth = 3; rr(t[0], t[1], t[2], t[3], 8); ctx.stroke(); }
+  for (const k in K.st) drawStation(k, K.st[k]);
 }
-function crate(r, col, icon) {
-  rr(r[0], r[1] + 10, r[2], r[3] - 10, 8); ctx.fillStyle = col; ctx.fill();
-  ctx.strokeStyle = 'rgba(0,0,0,.25)'; ctx.lineWidth = 2; ctx.stroke();
-  ctx.fillStyle = 'rgba(0,0,0,.15)'; ctx.fillRect(r[0] + 4, r[1] + 30, r[2] - 8, 3); ctx.fillRect(r[0] + 4, r[1] + 52, r[2] - 8, 3);
-  if (icon === 'dough') { drawIcon('dough', r[0] + 18, r[1] + 16, 28); drawIcon('dough', r[0] + 40, r[1] + 18, 28); drawIcon('dough', r[0] + 29, r[1] + 8, 28); }
-  else { ctx.fillStyle = '#e3f3fb'; rr(r[0] + 4, r[1] + 6, r[2] - 8, 14, 4); ctx.fill(); drawFish(r[0] + 22, r[1] + 10, 0.8, 0); drawFish(r[0] + 34, r[1] + 16, 0.8, 0); }
-  text(icon === 'dough' ? 'TÉSZTA' : 'HAL', r[0] + r[2] / 2, r[1] + r[3] - 12, 10, '#fff');
+function drawPlate(r, p, i) {
+  panel(r, '#fbf5ea', '#eadcc2');
+  const cx = r[0] + 46, cy = r[1] + r[3] / 2;
+  ctx.fillStyle = 'rgba(90,70,40,.14)'; ell(cx + 1, cy + 3, 40, 34); ctx.fill();
+  const g = ctx.createRadialGradient(cx - 10, cy - 10, 4, cx, cy, 42); g.addColorStop(0, '#ffffff'); g.addColorStop(1, '#e8eef1');
+  ell(cx, cy, 40, 34); ctx.fillStyle = g; ctx.fill(); ctx.strokeStyle = '#d3dce1'; ctx.lineWidth = 1; ctx.stroke();
+  ell(cx, cy, 30, 25); ctx.strokeStyle = 'rgba(200,212,218,.7)'; ctx.stroke();
+  if (!p.l) return;
+  ctx.globalAlpha = dragging('plate', i) ? 0.35 : 1;
+  drawLangos(cx, cy, 31, 1, 0, p.l.top, p.l.seed);
+  ctx.globalAlpha = 1;
+  if (p.l.top.length) {
+    const lx = r[0] + r[2] - 13;
+    ctx.fillStyle = 'rgba(255,255,255,.75)'; rr(lx - 10, r[1] + r[3] - 10 - p.l.top.length * 18, 20, p.l.top.length * 18 + 4, 8); ctx.fill();
+    p.l.top.forEach((t, j) => drawIcon(t, lx, r[1] + r[3] - 15 - j * 18, 15));
+  }
+  if (isSel('plate', i)) selGlow(r);
 }
-function oilBubbles(cx, cy, r, active) {
+function drawTrash(r) {
+  const [cx] = mid(r), y = r[1] + 14;
+  ctx.fillStyle = 'rgba(0,0,0,.12)'; ell(cx, r[1] + r[3] - 6, 15, 3); ctx.fill();
+  ctx.beginPath(); ctx.moveTo(cx - 14, y + 8); ctx.lineTo(cx + 14, y + 8); ctx.lineTo(cx + 11, r[1] + r[3] - 7); ctx.lineTo(cx - 11, r[1] + r[3] - 7); ctx.closePath();
+  const g = ctx.createLinearGradient(cx - 14, 0, cx + 14, 0); g.addColorStop(0, '#9aa7b0'); g.addColorStop(1, '#6f7c85');
+  ctx.fillStyle = g; ctx.fill();
+  rr(cx - 17, y, 34, 7, 3); ctx.fillStyle = '#5f6b73'; ctx.fill(); rr(cx - 5, y - 4, 10, 5, 2); ctx.fill();
+  ctx.strokeStyle = 'rgba(255,255,255,.35)'; ctx.lineWidth = 1.6;
+  for (const dx of [-6, 0, 6]) { ctx.beginPath(); ctx.moveTo(cx + dx, y + 15); ctx.lineTo(cx + dx * 0.85, r[1] + r[3] - 14); ctx.stroke(); }
+  if (G.sel || (drag && drag.moved)) { ctx.strokeStyle = 'rgba(255,200,0,' + (0.45 + Math.sin(animT * 6) * 0.3) + ')'; ctx.lineWidth = 3; rr(r[0], r[1], r[2], r[3], 10); ctx.stroke(); }
+}
+function oilBubbles(cx, cy, rad, active) {
   if (!active) return;
-  ctx.fillStyle = 'rgba(255,240,190,.6)';
+  ctx.fillStyle = 'rgba(255,242,200,.55)';
   for (let i = 0; i < 5; i++) {
-    const a = animT * 3 + i * 1.3, d = r * (0.5 + 0.45 * Math.sin(animT * 5 + i * 2));
-    circle(cx + Math.cos(a) * d, cy + Math.sin(a) * d, 1.5 + (i % 2)); ctx.fill();
+    const a = animT * 3 + i * 1.3, d = rad * (0.5 + 0.45 * Math.sin(animT * 5 + i * 2));
+    circle(cx + Math.cos(a) * d, cy + Math.sin(a) * d * 0.8, 1.2 + (i % 2)); ctx.fill();
   }
 }
-function drawSlotFood(k, s, cx, cy) {
-  if (s.s === 'empty') return;
+function oilFill(path, x0, y0, x1, y1) {
+  const g = ctx.createLinearGradient(x0, y0, x1, y1); g.addColorStop(0, '#e9b04a'); g.addColorStop(1, '#b97018');
+  path(); ctx.fillStyle = g; ctx.fill();
+}
+function drawStation(k, st) {
+  panel(st.r, '#f4f7f9');
+  text(LABELS[k], st.r[0] + st.r[2] / 2, st.r[1] + st.r[3] - 9, 8.5, '#93a2ad', 'center', '800');
+  if (k === 'fry') st.slots.forEach((r, i) => {
+    const cx = r[0] + r[2] / 2, cy = r[1] + 32, s = G.fry[i];
+    circle(cx, cy, 25); ctx.fillStyle = '#3c4349'; ctx.fill();
+    oilFill(() => circle(cx, cy, 22), cx, cy - 22, cx, cy + 22);
+    if (s.s === 'empty') { ctx.globalAlpha = 0.22; drawIcon('dough', cx, cy, 30); ctx.globalAlpha = 1; return; }
+    oilBubbles(cx, cy, 18, s.s !== 'burnt');
+    slotFood('fry', s, i, cx, cy, 26);
+  });
+  else if (k === 'hekk') st.slots.forEach((r, i) => {
+    const cx = r[0] + r[2] / 2, cy = r[1] + 32, s = G.hekk[i];
+    rr(cx - 26, cy - 22, 52, 44, 9); ctx.fillStyle = '#3c4349'; ctx.fill();
+    oilFill(() => rr(cx - 23, cy - 19, 46, 38, 7), cx, cy - 19, cx, cy + 19);
+    if (s.s === 'empty') { ctx.globalAlpha = 0.25; drawFish(cx - 2, cy, 1.05, 0); ctx.globalAlpha = 1; return; }
+    oilBubbles(cx, cy, 16, s.s !== 'burnt');
+    slotFood('hekk', s, i, cx, cy, 26);
+  });
+  else if (k === 'corn') {
+    const r = st.r, cx = r[0] + r[2] / 2, cy = r[1] + 36, rx = r[2] / 2 - 6;
+    ell(cx, cy, rx, 27); ctx.fillStyle = '#58616a'; ctx.fill();
+    ell(cx, cy, rx - 4, 23); const g = ctx.createRadialGradient(cx, cy - 8, 2, cx, cy, rx); g.addColorStop(0, '#bfe6f2'); g.addColorStop(1, '#78bcd2');
+    ctx.fillStyle = g; ctx.fill();
+    st.slots.forEach((sr, i) => {
+      const sx = sr[0] + sr[2] / 2, s = G.corn[i];
+      if (s.s === 'empty') { ctx.globalAlpha = 0.22; drawCorn(sx, cy, 1, 0); ctx.globalAlpha = 1; return; }
+      if (s.s === 'cook') { ctx.fillStyle = 'rgba(255,255,255,.6)'; for (let j = 0; j < 3; j++) { circle(sx - 8 + j * 8, cy + Math.sin(animT * 6 + j) * 6, 1.5); ctx.fill(); } }
+      slotFood('corn', s, i, sx, cy, 22);
+    });
+  }
+  else if (k === 'coffee') {
+    const r = st.slots[0], cx = r[0] + r[2] / 2, s = G.coffee[0];
+    rr(cx - 21, r[1], 42, 18, 5); ctx.fillStyle = '#39414a'; ctx.fill();
+    rr(cx - 21, r[1] + 18, 8, 42, 3); ctx.fill();
+    ctx.fillStyle = '#c8d0d6'; rr(cx - 6, r[1] + 17, 12, 6, 2); ctx.fill();
+    circle(cx + 12, r[1] + 9, 3); ctx.fillStyle = s.s === 'cook' ? '#ff5252' : '#66bb6a'; ctx.fill();
+    rr(cx - 19, r[1] + 58, 40, 5, 2); ctx.fillStyle = '#5b646c'; ctx.fill();
+    if (s.s === 'cook') {
+      ctx.strokeStyle = '#6b3a17'; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(cx, r[1] + 23); ctx.lineTo(cx, r[1] + 44); ctx.stroke();
+      drawCoffee(cx, r[1] + 45, 0.82, false);
+      ring(cx, r[1] + 45, 15, s.t / cookT('coffee'), '#43a047');
+    } else if (s.s === 'done') {
+      ctx.globalAlpha = dragging('coffee', 0) ? 0.35 : 1; drawCoffee(cx, r[1] + 45, 0.82, true); ctx.globalAlpha = 1;
+      if (isSel('coffee', 0)) selGlow([cx - 17, r[1] + 26, 34, 34], 10);
+    } else { ctx.globalAlpha = 0.25; drawCoffee(cx, r[1] + 45, 0.82, false); ctx.globalAlpha = 1; }
+  }
+  else if (k === 'cups') {
+    st.flavors.forEach(f => {
+      const r = f.r, cx = r[0] + r[2] / 2, [a, b] = DRINK_COL[f.id];
+      rr(cx - 11, r[1] + 4, 22, 40, 6);
+      const g = ctx.createLinearGradient(cx - 11, 0, cx + 11, 0); g.addColorStop(0, a); g.addColorStop(1, b);
+      ctx.fillStyle = g; ctx.fill(); ctx.strokeStyle = 'rgba(255,255,255,.7)'; ctx.lineWidth = 2; rr(cx - 11, r[1] + 4, 22, 40, 6); ctx.stroke();
+      ctx.fillStyle = 'rgba(255,255,255,.45)'; rr(cx - 8, r[1] + 8, 3, 30, 1.5); ctx.fill();
+      ctx.fillStyle = '#5b646c'; rr(cx - 3, r[1] + 44, 6, 8, 2); ctx.fill();
+      if (f.id === 'limo') drawLemon(cx + 4, r[1] + 26, 0.9);
+      text(f.id === 'limo' ? 'LIMO' : 'SZÖRP', cx, r[1] + 61, 7.5, '#6b7a85', 'center', '800');
+    });
+    st.slots.forEach((r, i) => {
+      const cx = r[0] + r[2] / 2, cy = r[1] + 36, s = G.cups[i];
+      if (s.s === 'empty') { ctx.globalAlpha = 0.35; drawGlass(cx, cy, 0.95, null, 0); ctx.globalAlpha = 1; return; }
+      const f = s.s === 'cook' ? s.t / cookT('cups') : 1;
+      if (s.s === 'cook') { ctx.fillStyle = DRINK_COL[s.f][0]; ctx.fillRect(cx - 1.2, r[1] - 2, 2.4, 22 + (1 - f) * 10); }
+      ctx.globalAlpha = dragging('cups', i) ? 0.35 : 1; drawGlass(cx, cy, 0.95, s.f, f); ctx.globalAlpha = 1;
+      if (s.s === 'done' && isSel('cups', i)) selGlow([r[0] + 2, r[1] + 4, r[2] - 4, 62], 10);
+    });
+  }
+  else if (k === 'ice') {
+    const r = st.r, fx0 = st.flavors[0].r[0], fw = st.flavors.length * st.flavors[0].r[2];
+    rr(fx0 - 2, r[1] + 6, fw + 4, 62, 8);
+    const g = ctx.createLinearGradient(0, r[1] + 6, 0, r[1] + 68); g.addColorStop(0, '#e6f6fd'); g.addColorStop(1, '#bfe3f3');
+    ctx.fillStyle = g; ctx.fill(); ctx.strokeStyle = '#9fcde3'; ctx.lineWidth = 1.2; ctx.stroke();
+    st.flavors.forEach((f, i) => {
+      const [cx] = mid(f.r);
+      drawIce(cx, f.r[1] + 34, 1, f.id);
+      if (isSel('ice', i)) selGlow([f.r[0] + 3, f.r[1] + 6, f.r[2] - 6, 58], 9);
+    });
+  }
+}
+function slotFood(k, s, i, cx, cy, rad) {
   const ct = cookT(k), bt = burnT(k);
   const cook = s.s === 'cook' ? s.t / ct : 1;
   const burnt = s.s === 'burnt' ? 1 : s.s === 'done' ? Math.max(0, (s.t / bt - 0.6) / 0.4) * 0.5 : 0;
-  const fade = dragging(k, G[k].indexOf(s)) ? 0.35 : 1;
-  ctx.globalAlpha = fade;
-  if (k === 'fry') drawLangos(cx, cy, 21, cook, burnt, [], 4);
-  else if (k === 'hekk') drawFish(cx, cy, 1.2, cook, burnt);
-  else drawCorn(cx, cy, 1.15, cook, burnt);
+  ctx.globalAlpha = dragging(k, i) ? 0.35 : 1;
+  if (k === 'fry') drawLangos(cx, cy, 19, cook, burnt, [], 4);
+  else if (k === 'hekk') drawFish(cx - 2, cy, 1.05, cook, burnt);
+  else drawCorn(cx, cy, 1, cook, burnt);
   ctx.globalAlpha = 1;
-  const rad = k === 'fry' ? 27 : 24;
   if (s.s === 'cook') ring(cx, cy, rad, cook, '#43a047');
   else if (s.s === 'done') {
-    ring(cx, cy, rad, 1 - s.t / bt, s.t / bt > 0.6 ? '#e53935' : '#ffd400');
-    const i = G[k].indexOf(s);
-    if (k !== 'fry' && isSel(k, i)) { ctx.save(); ctx.shadowColor = '#ffe14d'; ctx.shadowBlur = 12; ctx.strokeStyle = '#ffd400'; ctx.lineWidth = 4; circle(cx, cy, rad + 3); ctx.stroke(); ctx.restore(); }
+    const left = 1 - s.t / bt;
+    ring(cx, cy, rad, left, left < 0.4 ? '#e53935' : '#ffc400');
+    if (k !== 'fry' && isSel(k, i)) { ctx.save(); ctx.shadowColor = '#ffe14d'; ctx.shadowBlur = 12; ctx.strokeStyle = '#ffcc00'; ctx.lineWidth = 3.5; circle(cx, cy, rad + 3); ctx.stroke(); ctx.restore(); }
   } else if (s.s === 'burnt') {
-    ctx.strokeStyle = '#e53935'; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(cx - 8, cy - 8); ctx.lineTo(cx + 8, cy + 8); ctx.moveTo(cx + 8, cy - 8); ctx.lineTo(cx - 8, cy + 8); ctx.stroke();
+    ctx.strokeStyle = '#e53935'; ctx.lineWidth = 3; ctx.lineCap = 'round';
+    ctx.beginPath(); ctx.moveTo(cx - 7, cy - 7); ctx.lineTo(cx + 7, cy + 7); ctx.moveTo(cx + 7, cy - 7); ctx.lineTo(cx - 7, cy + 7); ctx.stroke(); ctx.lineCap = 'butt';
   }
 }
+
 function drawHUD() {
   const y = -offY;
   const g = ctx.createLinearGradient(0, y, 0, y + 44);
@@ -988,7 +1178,7 @@ function hint() {
   if (G.fry.some(s => s.s === 'burnt')) return 'Burnt! Tap it to throw it away';
   if (G.plates.some(p => p.l)) return 'Tap a plate to pick it up, then tap the customer';
   if (G.fry.some(s => s.s === 'cook')) return 'Frying… wait until it turns golden';
-  return 'Tap the dough crate to fry a lángos';
+  return 'Tap the fryer to drop in a lángos';
 }
 
 // ---------------------------------------------------------------- effects
@@ -996,33 +1186,35 @@ function fx(x, y, txt, col = '#fff', size = 16) { G.fx.push({ x: clamp(x, 70, W 
 function puff(x, y, col, n = 6, up2 = 30) {
   for (let i = 0; i < n; i++) G.parts.push({ x: x + rand(-10, 10), y: y + rand(-6, 6), vx: rand(-10, 10), vy: -rand(up2 * 0.5, up2), r: rand(3, 7), t: 0, life: rand(0.6, 1.2), col });
 }
-const flash = { top: -1, t: 0 };
+const flash = { top: null, t: 0 };
 
 // ---------------------------------------------------------------- actions
+// A selection is { k, i }: a plate, a ready slot (hekk, corn, cups, coffee) or an ice lolly flavour.
 function selItem(sel) {
   if (!sel) return null;
   if (sel.k === 'plate') { const p = G.plates[sel.i]; return p && p.l ? { type: 'langos', top: p.l.top } : null; }
-  const s = G[sel.k][sel.i];
+  if (sel.k === 'ice') { const f = K.st.ice && K.st.ice.flavors[sel.i]; return f ? { type: f.id } : null; }
+  const s = G[sel.k] && G[sel.k][sel.i];
   if (!s || s.s !== 'done') return null;
-  return { type: sel.k === 'cups' ? 'drink' : sel.k };
+  return { type: sel.k === 'cups' ? s.f : sel.k };
 }
 function consume(sel) {
   if (sel.k === 'plate') G.plates[sel.i].l = null;
-  else { const s = G[sel.k][sel.i]; s.s = 'empty'; s.t = 0; }
+  else if (sel.k !== 'ice') { const s = G[sel.k][sel.i]; s.s = 'empty'; s.t = 0; s.f = null; }
   if (G.sel && G.sel.k === sel.k && G.sel.i === sel.i) G.sel = null;
 }
 function selCenter(sel) {
-  const r = sel.k === 'plate' ? R.plate(sel.i) : sel.k === 'cups' ? R.cup(sel.i) : sel.k === 'hekk' ? R.hekk(sel.i) : sel.k === 'corn' ? R.corn(sel.i) : R.fry(sel.i);
-  return [r[0] + r[2] / 2, r[1] + r[3] / 2];
+  const r = sel.k === 'plate' ? K.plates[sel.i] : sel.k === 'ice' ? K.st.ice.flavors[sel.i].r : K.st[sel.k].slots[sel.i];
+  return sel.k === 'corn' ? [r[0] + r[2] / 2, K.st.corn.r[1] + 36] : [r[0] + r[2] / 2, r[1] + 32];
 }
 function toggleSel(k, i) {
   if (isSel(k, i)) G.sel = null; else { G.sel = { k, i }; sfx.plop(); }
 }
-function startCook(k) {
+function startCook(k, flavor) {
   const s = G[k].find(x => x.s === 'empty');
   if (!s) { sfx.bad(); return false; }
-  s.s = 'cook'; s.t = 0;
-  k === 'cups' ? sfx.pour() : k === 'corn' ? sfx.plop() : sfx.sizzle();
+  s.s = 'cook'; s.t = 0; s.f = flavor || null;
+  k === 'cups' || k === 'coffee' ? sfx.pour() : k === 'corn' ? sfx.plop() : sfx.sizzle();
   return true;
 }
 function trashSlot(k, i) {
@@ -1037,13 +1229,13 @@ function langosToPlate(i) {
   G.sel = { k: 'plate', i: pi };
   sfx.plop();
 }
-function addTopping(id, ti) {
-  let pi = G.sel && G.sel.k === 'plate' && G.plates[G.sel.i].l ? G.sel.i : G.plates.findIndex(p => p.l);
+function addTopping(id) {
+  const pi = G.sel && G.sel.k === 'plate' && G.plates[G.sel.i].l ? G.sel.i : G.plates.findIndex(p => p.l);
   if (pi < 0) { sfx.bad(); fx(W / 2, 430, 'Fry a lángos first!', '#e53935', 14); return; }
   const l = G.plates[pi].l;
   if (l.top.length >= 4 || l.top.includes(id)) { sfx.bad(); return; }
   l.top.push(id); G.sel = { k: 'plate', i: pi };
-  flash.top = ti; flash.t = 0.12;
+  flash.top = id; flash.t = 0.12;
   sfx.plop();
 }
 const sameTops = (a, b) => a.length === b.length && a.slice().sort().join() === b.slice().sort().join();
@@ -1088,55 +1280,57 @@ function hitTest(p) {
     for (const c of G.cust) if (c && c.state === 'wait') { const d = Math.abs(p.x - c.x); if (d < bd && p.y > 50) { bd = d; best = c; } }
     return best ? { k: 'cust', c: best } : null;
   }
-  for (let i = 0; i < 3; i++) if (inR(p, R.plate(i))) return { k: 'plate', i };
-  for (let i = 0; i < 6; i++) if (inR(p, R.top(i))) return { k: 'top', i };
-  if (inR(p, R.dough)) return { k: 'dough' };
-  for (let i = 0; i < 3; i++) if (inR(p, R.fry(i))) return { k: 'fry', i };
-  for (let i = 0; i < 2; i++) if (inR(p, R.cup(i))) return { k: 'cups', i };
-  if (inR(p, R.fish)) return { k: 'fish' };
-  for (let i = 0; i < 2; i++) if (inR(p, R.hekk(i))) return { k: 'hekk', i };
-  for (let i = 0; i < 2; i++) if (inR(p, R.corn(i))) return { k: 'corn', i };
-  if (inR(p, R.pot)) return { k: 'pot' };
-  if (inR(p, R.trash)) return { k: 'trash' };
+  for (let i = 0; i < K.plates.length; i++) if (inR(p, K.plates[i])) return { k: 'plate', i };
+  if (inR(p, K.trash)) return { k: 'trash' };
+  for (const t of K.tops) if (inR(p, t.r)) return { k: 'top', id: t.id };
+  for (const k in K.st) {
+    const st = K.st[k];
+    if (!inR(p, st.r)) continue;
+    for (let i = 0; i < st.flavors.length; i++) if (inR(p, st.flavors[i].r)) return k === 'ice' ? { k: 'ice', i } : { k: 'pour', id: st.flavors[i].id };
+    for (let i = 0; i < st.slots.length; i++) if (inR(p, st.slots[i])) return { k, i };
+    return { k: 'station', st: k };
+  }
   return null;
 }
 function draggable(t) {
   if (!t) return false;
-  if (t.k === 'plate') return !!(G.plates[t.i] && G.plates[t.i].l);
-  if (t.k === 'cups' || t.k === 'hekk' || t.k === 'corn') { const s = G[t.k][t.i]; return !!s && s.s === 'done'; }
+  if (t.k === 'plate') return !!G.plates[t.i].l;
+  if (t.k === 'ice') return true;
+  if (['hekk', 'corn', 'cups', 'coffee'].includes(t.k)) return G[t.k][t.i].s === 'done';
   return false;
 }
 function tap(t) {
   if (!t) return;
-  const d = level;
   switch (t.k) {
     case 'pause': pauseGame(); break;
     case 'cust': if (G.sel) serve(G.sel, t.c); break;
     case 'plate': {
-      const p = G.plates[t.i]; if (!p) return;
+      const p = G.plates[t.i];
       if (p.l) toggleSel('plate', t.i);
       else { const fi = G.fry.findIndex(s => s.s === 'done'); if (fi >= 0) langosToPlate(fi); }
       break;
     }
-    case 'top': { const tp = TOPPINGS[t.i]; if (tp.day <= d) addTopping(tp.id, t.i); break; }
-    case 'dough': startCook('fry'); break;
+    case 'top': addTopping(t.id); break;
     case 'fry': {
-      const s = G.fry[t.i]; if (!s) return;
+      const s = G.fry[t.i];
       if (s.s === 'empty') startCook('fry');
       else if (s.s === 'done') langosToPlate(t.i);
       else if (s.s === 'burnt') trashSlot('fry', t.i);
       break;
     }
-    case 'cups': case 'hekk': case 'corn': {
-      if (!isOpen(t.k === 'cups' ? 'drink' : t.k)) return;
-      const s = G[t.k][t.i]; if (!s) return;
-      if (s.s === 'empty') startCook(t.k);
+    case 'hekk': case 'corn': case 'coffee': case 'cups': {
+      const s = G[t.k][t.i];
+      if (s.s === 'empty') { if (t.k !== 'cups') startCook(t.k); else if (K.st.cups.flavors.length === 1) startCook('cups', K.st.cups.flavors[0].id); }
       else if (s.s === 'done') toggleSel(t.k, t.i);
       else if (s.s === 'burnt') trashSlot(t.k, t.i);
       break;
     }
-    case 'fish': if (isOpen('hekk')) startCook('hekk'); break;
-    case 'pot': if (isOpen('corn')) startCook('corn'); break;
+    case 'pour': startCook('cups', t.id); break;
+    case 'ice': toggleSel('ice', t.i); break;
+    case 'station':
+      if (t.st === 'cups') { if (K.st.cups.flavors.length === 1) startCook('cups', K.st.cups.flavors[0].id); }
+      else if (t.st !== 'ice') startCook(t.st);
+      break;
     case 'trash':
       if (G.sel) { const [x, y] = selCenter(G.sel); puff(x, y, '#777', 6); consume(G.sel); sfx.trash(); }
       break;
@@ -1183,13 +1377,13 @@ function update(dt) {
   G.nextSpawn -= dt;
   if (G.toSpawn > 0 && G.nextSpawn <= 0) { if (active < maxC) spawn(); else G.nextSpawn = 0.6; }
 
-  for (const k of ['fry', 'hekk', 'corn', 'cups']) {
+  for (const k of COOKERS) {
     G[k].forEach((s, i) => {
       if (s.s === 'cook') {
         s.t += dt;
         if (Math.random() < dt * 4 && k !== 'cups') { const [x, y] = selCenter({ k, i }); puff(x, y - 10, 'rgba(255,255,255,.7)', 1, 25); }
         if (s.t >= cookT(k)) { s.s = 'done'; s.t = 0; if (k !== 'cups') sfx.ding(); }
-      } else if (s.s === 'done' && k !== 'cups') {
+      } else if (s.s === 'done' && burnT(k)) {
         s.t += dt;
         if (s.t >= burnT(k)) {
           s.s = 'burnt'; sfx.burn();
@@ -1385,7 +1579,7 @@ $('restartBtn').onclick = () => startPlay();
 $('quitBtn').onclick = () => goLevels();
 document.addEventListener('visibilitychange', () => { if (document.hidden) pauseGame(); });
 
-for (const id of ['langos', 'garlic', 'cream', 'cheese', 'hekk', 'drink', 'corn']) $('titleIcons').appendChild(iconCanvas(id, 36));
+for (const id of ['langos', 'garlic', 'cream', 'cheese', 'hekk', 'szorp', 'corn', 'ice_choc', 'coffee']) $('titleIcons').appendChild(iconCanvas(id, 36));
 goTitle();
 </script>
 </body>
