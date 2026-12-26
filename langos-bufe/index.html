@@ -74,7 +74,7 @@
     <button class="btn" id="playBtn">Play</button>
     <button class="btn warn small" id="newBtn" hidden>New game</button>
     <div class="links"><button class="muteBtn"></button><a href="../">← All games</a></div>
-    <div class="ver">v1.1.0</div>
+    <div class="ver">v1.2.0</div>
   </div>
 </div>
 
@@ -251,11 +251,17 @@ const topPrice = id => TOPPINGS.find(t => t.id === id).price;
 function itemPrice(o) { return o.type === 'langos' ? LANGOS_PRICE + o.top.reduce((s, t) => s + topPrice(t), 0) : EXTRAS[o.type].price; }
 
 // ---------------------------------------------------------------- orders & days
-function genOrder(d, r = Math.random) {
+// Difficulty of an order = taps needed to make and serve it.
+// Lángos: dough + move to plate + one per topping + serve = 3 + toppings. Drink / hekk / corn: start + serve = 2.
+const itemTaps = o => o.type === 'langos' ? 3 + o.top.length : 2;
+const orderTaps = order => order.reduce((s, o) => s + (o.done ? 0 : itemTaps(o)), 0);
+// Most taps one order may need on day d: 5 on day 1 (a lángos with 2 toppings), +0.7 a day, up to 18.
+const tapBudget = d => Math.min(18, 5 + 0.7 * (d - 1));
+function rawOrder(d, r) {
   const tops = toppingsFor(d), ex = extrasFor(d), items = [];
   let nL = 1;
   if (ex.length && r() < 0.15) nL = 0;
-  else if (d >= 9 && r() < 0.18) nL = 2;
+  else if (d >= 7 && r() < 0.25) nL = 2;
   const maxTop = Math.min(tops.length, d < 3 ? 2 : d < 6 ? 3 : 4);
   const wts = [1, 3, 4, 3, 2].slice(0, maxTop + 1);
   for (let i = 0; i < nL; i++) {
@@ -269,6 +275,11 @@ function genOrder(d, r = Math.random) {
   }
   if (!items.length) items.push({ type: 'langos', top: [tops[0]], done: false });
   return items;
+}
+function genOrder(d, r = Math.random) {
+  // draw orders as usual, but skip any that need more taps than today's budget
+  for (let i = 0; i < 60; i++) { const o = rawOrder(d, r); if (orderTaps(o) <= tapBudget(d)) return o; }
+  return [{ type: 'langos', top: [toppingsFor(d)[0]], done: false }];
 }
 const custCount = d => Math.min(26, 7 + Math.round(d * 1.4));
 function dayGoals(d) {
@@ -306,8 +317,12 @@ function spawn() {
   const d = save.day;
   const free = [0, 1, 2, 3].filter(i => !G.cust[i]);
   if (!free.length) return;
+  const order = G.pending || genOrder(d);
+  // don't let several big orders pile up at once: wait until the counter's open taps leave room
+  const load = G.cust.reduce((n, c) => n + (c && c.state !== 'out' ? orderTaps(c.order) : 0), 0);
+  if (load > 0 && load + orderTaps(order) > tapBudget(d) * 2.5) { G.pending = order; G.nextSpawn = 0.6; return; }
+  G.pending = null;
   const slot = pick(free);
-  const order = genOrder(d);
   const nTop = order.reduce((s, o) => s + (o.top ? o.top.length : 0), 0);
   const pat = (28 + 6 * order.length + 2 * nTop) * (1 + 0.15 * up('umbrella')) * Math.max(0.62, 1 - (d - 1) * 0.025);
   const fromLeft = slot < 2;
