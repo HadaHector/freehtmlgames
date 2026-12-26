@@ -42,14 +42,21 @@
   .stars .off { color: #e3d6bb; text-shadow: none; }
   .stat { display: flex; justify-content: space-between; font-size: 15px; padding: 3px 4px; border-bottom: 1px dashed #e8d3a8; }
   .stat b { color: #2f7d3a; }
-  .bank { font-size: 18px; font-weight: 700; color: #2f7d3a; margin: 4px 0 10px; }
-  .up { display: flex; align-items: center; gap: 10px; text-align: left; background: #fff; border: 2px solid #f0dcb2; border-radius: 12px; padding: 8px; margin: 7px 0; }
-  .up .t { flex: 1; font-size: 13px; color: #8a6a40; line-height: 1.25; }
-  .up .t b { display: block; font-size: 15px; color: #4a2c12; }
-  .up .lv { color: #2b7fa8; font-weight: 700; }
-  .up button { flex: none; min-width: 84px; padding: 9px 6px; font-size: 14px; font-weight: 700; color: #fff; background: #2f9e44; border: 0; border-radius: 10px; }
-  .up button:disabled { background: #c9bda6; }
-  .up.owned button { background: #b8a; }
+  #lvGrid { margin: 4px 0 8px; }
+  .lvloc { text-align: left; font-size: 12px; font-weight: 700; color: #2b7fa8; margin: 9px 2px 4px; }
+  .lvrow { display: grid; grid-template-columns: repeat(4, 1fr); gap: 7px; }
+  .lv { aspect-ratio: 1; padding: 0; border: 0; border-radius: 12px; background: #ffd36b; border-bottom: 4px solid #e0a030; color: #4a2c12; font-size: 22px; font-weight: 800; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; }
+  .lv small { font-size: 13px; letter-spacing: 1px; color: #e89a00; }
+  .lv small .off { color: #f3e3b8; }
+  .lv:active:not(:disabled) { transform: translateY(2px); border-bottom-width: 2px; }
+  .lv.next { background: #2f9e44; border-bottom-color: #1f7a31; color: #fff; animation: pulse 1.2s ease-in-out infinite; }
+  .lv.next small .off { color: #6cc47b; }
+  .lv:disabled { background: #ece3d2; border-bottom-color: #d6c8ad; color: #c0b296; font-size: 18px; }
+  @keyframes pulse { 50% { transform: scale(1.06); } }
+  .best { font-size: 14px; color: #8a6a40; margin-top: -6px; }
+  .best span { color: #f2b01e; letter-spacing: 2px; }
+  .best .off { color: #e3d6bb; }
+  .newitem .emo { flex: none; width: 40px; font-size: 30px; text-align: center; }
   .how { text-align: left; font-size: 14px; background: #ffefc4; border-radius: 10px; padding: 8px 12px; margin: 10px 0 4px; }
   .how ol { margin: 4px 0; padding-left: 20px; }
   .how li { margin: 3px 0; }
@@ -72,9 +79,18 @@
       </ol>
     </div>
     <button class="btn" id="playBtn">Play</button>
-    <button class="btn warn small" id="newBtn" hidden>New game</button>
     <div class="links"><button class="muteBtn"></button><a href="../">← All games</a></div>
-    <div class="ver">v1.2.0</div>
+    <div class="ver">v1.3.0</div>
+  </div>
+</div>
+
+<div id="levels" class="screen" hidden>
+  <div class="card">
+    <h2>A summer at the Balaton</h2>
+    <div class="sub" id="lvTotal"></div>
+    <div id="lvGrid"></div>
+    <button class="btn alt small" id="lvBack">Back</button>
+    <div class="links"><button id="resetBtn">Reset progress</button></div>
   </div>
 </div>
 
@@ -82,6 +98,7 @@
   <div class="card">
     <h2 id="introTitle">Day 1</h2>
     <div class="sub" id="introLoc">Siófok</div>
+    <div class="best" id="introBest"></div>
     <div class="goal">
       <div><b id="introGoal">0 Ft</b><span>Goal</span></div>
       <div><b id="introExpert">0 Ft</b><span>Expert goal</span></div>
@@ -89,7 +106,7 @@
     </div>
     <div id="introNew"></div>
     <button class="btn" id="startBtn">Open the büfé!</button>
-    <button class="btn alt small" id="introShopBtn">Shop</button>
+    <button class="btn alt small" id="introBack">Levels</button>
   </div>
 </div>
 
@@ -104,16 +121,7 @@
     <div class="stat"><span>Best combo</span><span id="sumCombo"></span></div>
     <p id="sumMsg"></p>
     <button class="btn" id="sumNext">Next day</button>
-    <button class="btn alt small" id="sumShop">Shop</button>
-  </div>
-</div>
-
-<div id="shop" class="screen" hidden>
-  <div class="card">
-    <h2>Büfé upgrades</h2>
-    <div class="bank" id="shopBank"></div>
-    <div id="shopList"></div>
-    <button class="btn" id="shopDone">Continue</button>
+    <div class="row2"><button class="btn alt small" id="sumRetry">Retry</button><button class="btn alt small" id="sumLevels">Levels</button></div>
   </div>
 </div>
 
@@ -122,7 +130,7 @@
     <h2>Paused</h2>
     <button class="btn" id="resumeBtn">Resume</button>
     <button class="btn alt small" id="restartBtn">Restart day</button>
-    <button class="btn warn small" id="quitBtn">Main menu</button>
+    <button class="btn warn small" id="quitBtn">Levels</button>
     <div class="links"><button class="muteBtn"></button><a href="../">← All games</a></div>
   </div>
 </div>
@@ -179,16 +187,18 @@ const NEW_ON = {
   7: [['corn', 'Főtt kukorica', 'Boiled corn on the cob. Tap the pot, serve when ready. Don\'t let it go mushy.']],
   8: [['sausage', 'Kolbász', 'Paprika sausage slices.']],
 };
+// equipment comes with the days: each entry in days adds one level of the upgrade
 const UPGRADES = [
-  { id: 'plates', name: 'Third plate', desc: 'Make 3 lángos at once', costs: [3000] },
-  { id: 'fryslot', name: 'Third fryer basket', desc: 'Fry 3 lángos at once', costs: [4500] },
-  { id: 'oil', name: 'Hotter oil', desc: 'Lángos and hekk fry 20% faster', costs: [4000, 9000] },
-  { id: 'umbrella', name: 'Beach umbrellas', desc: 'Customers wait 15% longer', costs: [3500, 8000] },
-  { id: 'cups', name: 'Second soda tap', desc: 'Pour 2 drinks at once', costs: [3000], need: 'drink' },
-  { id: 'hekkslot', name: 'Bigger hekk fryer', desc: 'Fry 2 fish at once', costs: [4000], need: 'hekk' },
-  { id: 'pot', name: 'Bigger corn pot', desc: 'Boil 2 corn at once', costs: [3000], need: 'corn' },
-  { id: 'radio', name: 'Retro radio', desc: '+25% tips with summer hits', costs: [6000] },
+  { id: 'plates', icon: '🍽️', name: 'Third plate', desc: 'Make 3 lángos at once.', days: [3] },
+  { id: 'umbrella', icon: '⛱️', name: 'Beach umbrella', desc: 'Shade! Customers wait 15% longer.', days: [4, 14] },
+  { id: 'fryslot', icon: '🍳', name: 'Third fryer basket', desc: 'Fry 3 lángos at once.', days: [5] },
+  { id: 'cups', icon: '🥤', name: 'Second soda tap', desc: 'Pour 2 drinks at once.', days: [6] },
+  { id: 'oil', icon: '🔥', name: 'Hotter oil', desc: 'Lángos and hekk fry 20% faster.', days: [8, 12] },
+  { id: 'hekkslot', icon: '🐟', name: 'Bigger hekk fryer', desc: 'Fry 2 fish at once.', days: [9] },
+  { id: 'radio', icon: '📻', name: 'Retro radio', desc: 'Summer hits: +25% tips.', days: [10] },
+  { id: 'pot', icon: '🌽', name: 'Bigger corn pot', desc: 'Boil 2 corn at once.', days: [11] },
 ];
+const LAST_DAY = 20;
 const SLOT_X = [52, 151, 250, 349];
 const SKIN = ['#f6d3b3', '#eabf98', '#d9a27a', '#b97d55', '#8a5a3b', '#f3c9a8', '#ffdcc2'];
 const HAIR = ['#2b1b10', '#5a3a1e', '#a0692e', '#e3c16f', '#c9c9c9', '#8b2a1a', '#151515'];
@@ -213,11 +223,17 @@ const R = {
 
 // ---------------------------------------------------------------- save
 const SAVE_KEY = 'langos-bufe.save';
-function newSave() { return { day: 1, bank: 0, up: {}, stars: {} }; }
+// save: highest unlocked day and best stars per day
+function newSave() { return { unlocked: 1, stars: {} }; }
 let save = newSave();
-try { const s = JSON.parse(localStorage.getItem(SAVE_KEY)); if (s && s.day) save = Object.assign(newSave(), s); } catch (e) {}
+try {
+  const s = JSON.parse(localStorage.getItem(SAVE_KEY));
+  if (s && s.unlocked) save = Object.assign(newSave(), s);
+  else if (s && s.day) save = { unlocked: Math.min(LAST_DAY, s.day), stars: s.stars || {} }; // older day-by-day save
+} catch (e) {}
 function persist() { try { localStorage.setItem(SAVE_KEY, JSON.stringify(save)); } catch (e) {} }
-const up = id => save.up[id] || 0;
+let level = 1; // the day being played
+const up = id => UPGRADES.find(u => u.id === id).days.filter(d => d <= level).length;
 
 let muted = false;
 try { muted = localStorage.getItem('langos-bufe.muted') === '1'; } catch (e) {}
@@ -246,7 +262,7 @@ function text(t, x, y, size, col, align = 'center', weight = '700') {
 
 const toppingsFor = d => TOPPINGS.filter(t => t.day <= d).map(t => t.id);
 const extrasFor = d => Object.keys(EXTRAS).filter(k => EXTRAS[k].day <= d);
-const isOpen = (id, d = save.day) => (EXTRAS[id] ? EXTRAS[id].day : 1) <= d;
+const isOpen = (id, d = level) => (EXTRAS[id] ? EXTRAS[id].day : 1) <= d;
 const topPrice = id => TOPPINGS.find(t => t.id === id).price;
 function itemPrice(o) { return o.type === 'langos' ? LANGOS_PRICE + o.top.reduce((s, t) => s + topPrice(t), 0) : EXTRAS[o.type].price; }
 
@@ -299,7 +315,7 @@ let animT = 0;
 const mk = n => Array.from({ length: n }, () => ({ s: 'empty', t: 0 }));
 
 function newDayState(spawn) {
-  const d = save.day;
+  const d = level;
   return {
     t: 0, earned: 0, served: 0, lost: 0, toSpawn: spawn ? custCount(d) : 0, nextSpawn: 1.2,
     cust: [null, null, null, null], fry: mk(2 + up('fryslot')),
@@ -314,7 +330,7 @@ const cookT = k => ({ fry: 5.5 * (1 - 0.2 * up('oil')), hekk: 5 * (1 - 0.2 * up(
 const burnT = k => ({ fry: 8, hekk: 16, corn: 24 })[k];
 
 function spawn() {
-  const d = save.day;
+  const d = level;
   const free = [0, 1, 2, 3].filter(i => !G.cust[i]);
   if (!free.length) return;
   const order = G.pending || genOrder(d);
@@ -608,7 +624,7 @@ function drawScene() {
     const cx = ((animT * (6 + i * 3) + i * 170) % (W + 140)) - 70, cy = 86 + i * 14 - offY * 0.4;
     ell(cx, cy, 26, 9); ctx.fill(); ell(cx + 16, cy - 5, 16, 9); ctx.fill(); ell(cx - 14, cy - 3, 14, 7); ctx.fill();
   }
-  drawShore(locIdx(save.day));
+  drawShore(locIdx(level));
   g = ctx.createLinearGradient(0, 150, 0, 258);
   g.addColorStop(0, '#5fb8ae'); g.addColorStop(1, '#2f9aa0');
   ctx.fillStyle = g; ctx.fillRect(0, 150, W, 110);
@@ -793,7 +809,7 @@ function drawKitchen() {
   for (let y = 342; y < BH; y += 24) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke(); }
   for (let x = 0; x < W; x += 24) { ctx.beginPath(); ctx.moveTo(x, 342); ctx.lineTo(x, BH); ctx.stroke(); }
   ctx.fillStyle = 'rgba(0,0,0,.12)'; ctx.fillRect(0, 342, W, 5);
-  const d = save.day;
+  const d = level;
 
   // plates
   for (let i = 0; i < 3; i++) {
@@ -940,8 +956,8 @@ function drawHUD() {
   const g = ctx.createLinearGradient(0, y, 0, y + 44);
   g.addColorStop(0, '#2385b5'); g.addColorStop(1, '#17658c');
   ctx.fillStyle = g; ctx.fillRect(0, y, W, 44);
-  text('Day ' + save.day, 10, y + 15, 16, '#fff', 'left', '800');
-  text(LOCS[locIdx(save.day)], 10, y + 32, 11, '#bfe6f7', 'left', '600');
+  text('Day ' + level, 10, y + 15, 16, '#fff', 'left', '800');
+  text(LOCS[locIdx(level)], 10, y + 32, 11, '#bfe6f7', 'left', '600');
   // money bar
   const bx = 112, bw = 150, by = y + 27;
   text(fmt(G.earned), bx + bw / 2, y + 13, 15, '#ffe27a', 'center', '800');
@@ -965,7 +981,7 @@ function drawHUD() {
 
 // ---------------------------------------------------------------- hints
 function hint() {
-  if (screen !== 'play' || save.day > 2) return '';
+  if (screen !== 'play' || level > 2) return '';
   if (!G.cust.some(c => c && c.state === 'wait')) return G.t < 3 ? 'Customers are coming…' : '';
   if (G.sel && G.sel.k === 'plate') return 'Add the toppings shown, then tap the customer';
   if (G.fry.some(s => s.s === 'done')) return 'Golden! Tap the lángos to put it on a plate';
@@ -1092,7 +1108,7 @@ function draggable(t) {
 }
 function tap(t) {
   if (!t) return;
-  const d = save.day;
+  const d = level;
   switch (t.k) {
     case 'pause': pauseGame(); break;
     case 'cust': if (G.sel) serve(G.sel, t.c); break;
@@ -1160,7 +1176,7 @@ cv.addEventListener('pointercancel', e => endDrag(e, true));
 // ---------------------------------------------------------------- update
 function update(dt) {
   G.t += dt;
-  const d = save.day;
+  const d = level;
   const maxC = d === 1 ? 2 : d === 2 ? 3 : 4;
   const active = G.cust.filter(Boolean).length;
   if (!G.cust.some(c => c && c.state !== 'out') && G.nextSpawn > 1.5) G.nextSpawn = 1.5;
@@ -1253,7 +1269,7 @@ requestAnimationFrame(frame);
 // ---------------------------------------------------------------- screens
 const $ = id => document.getElementById(id);
 function show(id) {
-  for (const s of ['title', 'intro', 'summary', 'shop', 'pause']) $(s).hidden = s !== id;
+  for (const s of ['title', 'levels', 'intro', 'summary', 'pause']) $(s).hidden = s !== id;
 }
 function iconCanvas(id, px) {
   const c = document.createElement('canvas');
@@ -1262,34 +1278,63 @@ function iconCanvas(id, px) {
   ctx.scale(px * 2 / 44, px * 2 / 44); drawIcon(id, 22, 22, 40);
   ctx = old; return c;
 }
+const starHtml = n => [1, 2, 3].map(i => i <= n ? '★' : '<span class="off">★</span>').join('');
 function goTitle() {
   screen = 'title'; G = newDayState(false);
-  $('playBtn').textContent = save.day > 1 ? 'Continue – Day ' + save.day : 'Play';
-  $('newBtn').hidden = save.day <= 1 && !save.bank;
   show('title');
+}
+function goLevels() {
+  screen = 'levels'; G = newDayState(false);
+  const grid = $('lvGrid'); grid.innerHTML = '';
+  let total = 0;
+  for (let li = 0; li * 4 < LAST_DAY; li++) {
+    const h = document.createElement('div'); h.className = 'lvloc'; h.textContent = LOCS[li]; grid.appendChild(h);
+    const row = document.createElement('div'); row.className = 'lvrow';
+    for (let d = li * 4 + 1; d <= Math.min(LAST_DAY, li * 4 + 4); d++) {
+      const b = document.createElement('button'), st = save.stars[d] || 0;
+      total += st;
+      b.className = 'lv';
+      if (d > save.unlocked) { b.disabled = true; b.textContent = '🔒'; }
+      else {
+        if (!st) b.classList.add('next');
+        b.innerHTML = d + '<small>' + starHtml(st) + '</small>';
+        b.onclick = () => { audio(); level = d; goIntro(); };
+      }
+      row.appendChild(b);
+    }
+    grid.appendChild(row);
+  }
+  $('lvTotal').textContent = '★ ' + total + ' / ' + LAST_DAY * 3;
+  show('levels');
+}
+function newRow(icon, name, desc) {
+  const div = document.createElement('div'); div.className = 'newitem';
+  if (typeof icon === 'string') { const e = document.createElement('div'); e.className = 'emo'; e.textContent = icon; div.appendChild(e); }
+  else div.appendChild(icon);
+  const t = document.createElement('div'); t.innerHTML = '<b>' + name + '</b><br>' + desc; div.appendChild(t);
+  return div;
 }
 function goIntro() {
   screen = 'intro'; G = newDayState(false);
-  const d = save.day;
-  $('introTitle').textContent = 'Day ' + d + (d === 20 ? ' – final day of summer!' : '');
+  const d = level;
+  $('introTitle').textContent = 'Day ' + d + (d === LAST_DAY ? ' – last day of summer!' : '');
   $('introLoc').textContent = LOCS[locIdx(d)] + ', Balaton';
+  $('introBest').innerHTML = save.stars[d] ? 'Best: <span>' + starHtml(save.stars[d]) + '</span>' : '';
   $('introGoal').textContent = fmt(G.goals.goal);
   $('introExpert').textContent = fmt(G.goals.expert);
   $('introCust').textContent = custCount(d);
   const box = $('introNew'); box.innerHTML = '';
-  const news = NEW_ON[d] || [];
+  const news = NEW_ON[d] || [], gear = UPGRADES.filter(u => u.days.includes(d));
   if (news.length) {
     const h = document.createElement('p'); h.innerHTML = '<b>New on the menu!</b>'; box.appendChild(h);
-    for (const [id, name, desc] of news) {
-      const div = document.createElement('div'); div.className = 'newitem';
-      div.appendChild(iconCanvas(id, 40));
-      const s = document.createElement('div'); s.innerHTML = '<b>' + name + '</b><br>' + desc; div.appendChild(s);
-      box.appendChild(div);
-    }
-  } else {
-    const p = document.createElement('p');
-    p.textContent = d > 20 ? 'Endless summer! Customers get hungrier every day.' : 'Busier than yesterday. Keep the queue moving!';
-    box.appendChild(p);
+    for (const [id, name, desc] of news) box.appendChild(newRow(iconCanvas(id, 40), name, desc));
+  }
+  if (gear.length) {
+    const h = document.createElement('p'); h.innerHTML = '<b>New equipment!</b>'; box.appendChild(h);
+    for (const u of gear) box.appendChild(newRow(u.icon, u.name + (u.days.indexOf(d) ? ' ×' + (u.days.indexOf(d) + 1) : ''), u.desc));
+  }
+  if (!news.length && !gear.length) {
+    const p = document.createElement('p'); p.textContent = 'Busier than yesterday. Keep the queue moving!'; box.appendChild(p);
   }
   show('intro');
 }
@@ -1300,64 +1345,44 @@ function startPlay() {
 function pauseGame() { if (screen !== 'play') return; screen = 'pause'; drag = null; show('pause'); }
 function endDay() {
   screen = 'summary';
-  const d = save.day, { goal, expert } = G.goals;
+  const d = level, { goal, expert } = G.goals;
   // 1 star: goal, 2: expert goal, 3: expert goal with nobody walking away
   const stars = G.earned < goal ? 0 : G.earned < expert ? 1 : G.lost ? 2 : 3;
-  const pass = G.earned >= goal;
-  save.bank += G.earned;
-  if (pass) { save.stars[d] = Math.max(save.stars[d] || 0, stars); save.day = d + 1; }
-  persist();
-  $('sumTitle').textContent = pass ? (d === 20 ? 'Summer champion!' : 'Day ' + d + ' complete!') : 'Not quite…';
-  $('sumStars').innerHTML = [1, 2, 3].map(i => i <= stars ? '★' : '<span class="off">★</span>').join('');
+  const pass = stars > 0;
+  const prev = save.stars[d] || 0;
+  if (pass) {
+    save.stars[d] = Math.max(prev, stars);
+    save.unlocked = Math.max(save.unlocked, Math.min(LAST_DAY, d + 1));
+    persist();
+  }
+  $('sumTitle').textContent = pass ? (d === LAST_DAY ? 'Summer champion!' : 'Day ' + d + ' complete!') : 'Not quite…';
+  $('sumStars').innerHTML = starHtml(stars);
   $('sumEarned').textContent = fmt(G.earned);
   $('sumGoal').textContent = fmt(goal) + ' (expert ' + fmt(expert) + ')';
   $('sumServed').textContent = G.served;
   $('sumLost').textContent = G.lost;
   $('sumCombo').textContent = G.bestStreak >= 2 ? '×' + G.bestStreak : '–';
-  $('sumMsg').textContent = pass
-    ? (d === 20 ? 'The whole lake knows your lángos. Keep going in endless mode!' : stars === 3 ? 'Perfect day! The beach is buzzing about your büfé.' : 'Nice work! Buy upgrades to earn even more.')
-    : 'You need ' + fmt(goal - G.earned) + ' more. Upgrades in the shop can help. Try again!';
-  $('sumNext').textContent = pass ? 'Next day' : 'Try again';
+  $('sumMsg').textContent = !pass ? 'You need ' + fmt(goal - G.earned) + ' more to pass. Try again!'
+    : stars === 3 ? (d === LAST_DAY ? 'Three stars on the last day: the whole lake knows your lángos!' : 'Perfect day! The beach is buzzing about your büfé.')
+    : (stars > prev && prev ? 'New best! ' : '') + (stars === 1 ? 'Hit the expert goal for 2 stars.' : 'Let nobody walk away for the 3rd star.');
+  $('sumNext').hidden = !pass || d === LAST_DAY;
   show('summary');
 }
-function goShop(from) {
-  screen = 'shop'; shopFrom = from; renderShop(); show('shop');
-}
-let shopFrom = 'summary';
-function renderShop() {
-  $('shopBank').textContent = 'Savings: ' + fmt(save.bank);
-  const list = $('shopList'); list.innerHTML = '';
-  for (const u of UPGRADES) {
-    const lv = up(u.id), max = u.costs.length;
-    const locked = u.need && !isOpen(u.need);
-    const div = document.createElement('div'); div.className = 'up' + (lv >= max ? ' owned' : '');
-    const t = document.createElement('div'); t.className = 't';
-    t.innerHTML = '<b>' + u.name + (max > 1 ? ' <span class="lv">' + lv + '/' + max + '</span>' : '') + '</b>' +
-      (locked ? 'Unlocks on day ' + EXTRAS[u.need].day : u.desc);
-    const b = document.createElement('button');
-    if (lv >= max) { b.textContent = 'Owned'; b.disabled = true; }
-    else if (locked) { b.textContent = '🔒'; b.disabled = true; }
-    else {
-      const cost = u.costs[lv]; b.textContent = fmt(cost); b.disabled = save.bank < cost;
-      b.onclick = () => { if (save.bank < cost) return; save.bank -= cost; save.up[u.id] = lv + 1; persist(); audio(); sfx.cash(); renderShop(); };
-    }
-    div.append(t, b); list.appendChild(div);
-  }
-}
 
-$('playBtn').onclick = () => { audio(); goIntro(); };
-$('newBtn').onclick = () => {
-  if (!confirm('Start a new summer? Your progress and savings will be lost.')) return;
-  save = newSave(); persist(); goIntro();
+$('playBtn').onclick = () => { audio(); goLevels(); };
+$('lvBack').onclick = () => goTitle();
+$('resetBtn').onclick = () => {
+  if (!confirm('Reset all progress? Your stars will be lost.')) return;
+  save = newSave(); persist(); goLevels();
 };
 $('startBtn').onclick = () => { audio(); startPlay(); };
-$('introShopBtn').onclick = () => goShop('intro');
-$('sumNext').onclick = () => goIntro();
-$('sumShop').onclick = () => goShop('summary');
-$('shopDone').onclick = () => goIntro();
+$('introBack').onclick = () => goLevels();
+$('sumNext').onclick = () => { level++; goIntro(); };
+$('sumRetry').onclick = () => startPlay();
+$('sumLevels').onclick = () => goLevels();
 $('resumeBtn').onclick = () => { screen = 'play'; show(null); last = performance.now(); };
 $('restartBtn').onclick = () => startPlay();
-$('quitBtn').onclick = () => goTitle();
+$('quitBtn').onclick = () => goLevels();
 document.addEventListener('visibilitychange', () => { if (document.hidden) pauseGame(); });
 
 for (const id of ['langos', 'garlic', 'cream', 'cheese', 'hekk', 'drink', 'corn']) $('titleIcons').appendChild(iconCanvas(id, 36));
