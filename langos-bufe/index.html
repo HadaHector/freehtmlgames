@@ -300,7 +300,7 @@ function newDayState(spawn) {
 G = newDayState(false);
 
 const cookT = k => ({ fry: 5.5 * (1 - 0.2 * up('oil')), hekk: 5 * (1 - 0.2 * up('oil')), corn: 6.5, cups: 2.4 })[k];
-const burnT = k => ({ fry: 8, hekk: 8, corn: 12 })[k];
+const burnT = k => ({ fry: 8, hekk: 16, corn: 24 })[k];
 
 function spawn() {
   const d = save.day;
@@ -1010,10 +1010,8 @@ function addTopping(id, ti) {
   let pi = G.sel && G.sel.k === 'plate' && G.plates[G.sel.i].l ? G.sel.i : G.plates.findIndex(p => p.l);
   if (pi < 0) { sfx.bad(); fx(W / 2, 430, 'Fry a lángos first!', '#e53935', 14); return; }
   const l = G.plates[pi].l;
-  const at = l.top.indexOf(id);
-  if (at >= 0) l.top.splice(at, 1); // tap again to take it off
-  else if (l.top.length >= 4) { sfx.bad(); return; }
-  else l.top.push(id); G.sel = { k: 'plate', i: pi };
+  if (l.top.length >= 4 || l.top.includes(id)) { sfx.bad(); return; }
+  l.top.push(id); G.sel = { k: 'plate', i: pi };
   flash.top = ti; flash.t = 0.12;
   sfx.plop();
 }
