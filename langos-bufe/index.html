@@ -67,14 +67,14 @@
       <ol>
         <li>Tap the dough crate to fry a lángos.</li>
         <li>Tap it when golden to move it onto a plate.</li>
-        <li>Add toppings in the order shown, bottom to top.</li>
-        <li>Tap the plate, then the customer, or drag it over.</li>
+        <li>Add the toppings shown, in any order.</li>
+        <li>Tap the plate, then the customer, or drag it over. Each item served cheers them up!</li>
       </ol>
     </div>
     <button class="btn" id="playBtn">Play</button>
     <button class="btn warn small" id="newBtn" hidden>New game</button>
     <div class="links"><button class="muteBtn"></button><a href="../">← All games</a></div>
-    <div class="ver">v1.0.0</div>
+    <div class="ver">v1.1.0</div>
   </div>
 </div>
 
@@ -170,7 +170,7 @@ const LOCS = ['Siófok', 'Balatonfüred', 'Tihany', 'Badacsony', 'Keszthely'];
 const NEW_ON = {
   1: [['langos', 'Lángos', 'Tap the dough crate to fry one. Tap it when golden to move it to a plate. Leave it too long and it burns!'],
       ['garlic', 'Fokhagyma', 'Garlic sauce. Most people want it first.'],
-      ['cream', 'Tejföl', 'Sour cream. Add toppings in the order shown, bottom to top.']],
+      ['cream', 'Tejföl', 'Sour cream. Add the toppings shown, in any order.']],
   2: [['cheese', 'Sajt', 'Grated cheese, the third classic.']],
   3: [['drink', 'Málnaszörp', 'Raspberry soda. Tap the tap to pour, then serve it.']],
   4: [['ham', 'Sonka', 'Ham, for the hungry.']],
@@ -793,7 +793,7 @@ function drawKitchen() {
       ctx.globalAlpha = dragging('plate', i) ? 0.35 : 1;
       drawLangos(cx, cy, 33, 1, 0, p.l.top, p.l.seed);
       ctx.globalAlpha = 1;
-      // order of toppings, bottom to top
+      // toppings added so far
       const lx = r[0] + r[2] - 13;
       ctx.fillStyle = 'rgba(255,255,255,.55)'; rr(lx - 10, r[1] + 4, 20, r[3] - 8, 8); ctx.fill();
       p.l.top.forEach((t, j) => drawIcon(t, lx, r[1] + r[3] - 15 - j * 19, 16));
@@ -952,7 +952,7 @@ function drawHUD() {
 function hint() {
   if (screen !== 'play' || save.day > 2) return '';
   if (!G.cust.some(c => c && c.state === 'wait')) return G.t < 3 ? 'Customers are coming…' : '';
-  if (G.sel && G.sel.k === 'plate') return 'Add toppings bottom → top, then tap the customer';
+  if (G.sel && G.sel.k === 'plate') return 'Add the toppings shown, then tap the customer';
   if (G.fry.some(s => s.s === 'done')) return 'Golden! Tap the lángos to put it on a plate';
   if (G.fry.some(s => s.s === 'burnt')) return 'Burnt! Tap it to throw it away';
   if (G.plates.some(p => p.l)) return 'Tap a plate to pick it up, then tap the customer';
@@ -1010,15 +1010,18 @@ function addTopping(id, ti) {
   let pi = G.sel && G.sel.k === 'plate' && G.plates[G.sel.i].l ? G.sel.i : G.plates.findIndex(p => p.l);
   if (pi < 0) { sfx.bad(); fx(W / 2, 430, 'Fry a lángos first!', '#e53935', 14); return; }
   const l = G.plates[pi].l;
-  if (l.top.length >= 4) { sfx.bad(); return; }
-  l.top.push(id); G.sel = { k: 'plate', i: pi };
+  const at = l.top.indexOf(id);
+  if (at >= 0) l.top.splice(at, 1); // tap again to take it off
+  else if (l.top.length >= 4) { sfx.bad(); return; }
+  else l.top.push(id); G.sel = { k: 'plate', i: pi };
   flash.top = ti; flash.t = 0.12;
   sfx.plop();
 }
+const sameTops = (a, b) => a.length === b.length && a.slice().sort().join() === b.slice().sort().join();
 function serve(sel, c) {
   const it = selItem(sel);
   if (!it || !c || c.state !== 'wait') return false;
-  const o = c.order.find(o => !o.done && o.type === it.type && (it.type !== 'langos' || o.top.join() === it.top.join()));
+  const o = c.order.find(o => !o.done && o.type === it.type && (it.type !== 'langos' || sameTops(o.top, it.top)));
   if (!o) {
     c.shake = 0.35; sfx.bad();
     fx(c.x, 150, it.type === 'langos' && c.order.some(o => o.type === 'langos' && !o.done) ? 'Wrong toppings!' : 'Not mine!', '#e53935', 14);
@@ -1026,6 +1029,12 @@ function serve(sel, c) {
   }
   o.done = true; consume(sel); sfx.serve();
   if (c.order.every(o => o.done)) finish(c);
+  else {
+    // partial delivery: the customer is happier and will wait longer
+    const before = c.pat;
+    c.pat = Math.min(c.maxPat, c.pat + c.maxPat * 0.3);
+    if (c.pat - before > 0.5) fx(c.x, 150, 'Yum! ♥', '#ff9ec4', 15);
+  }
   return true;
 }
 function finish(c) {
