@@ -57,6 +57,9 @@
   .best span { color: #f2b01e; letter-spacing: 2px; }
   .best .off { color: #e3d6bb; }
   .newitem .emo { flex: none; width: 40px; font-size: 30px; text-align: center; }
+  .lang { display: flex; justify-content: center; gap: 6px; margin: 2px 0 10px; }
+  .lang button { padding: 6px 14px; font-size: 14px; font-weight: 700; color: #2b7fa8; background: #fff; border: 2px solid #cfe3ee; border-radius: 20px; }
+  .lang button.on { color: #fff; background: #2b7fa8; border-color: #2b7fa8; }
   .how { text-align: left; font-size: 14px; background: #ffefc4; border-radius: 10px; padding: 8px 12px; margin: 10px 0 4px; }
   .how ol { margin: 4px 0; padding-left: 20px; }
   .how li { margin: 3px 0; }
@@ -68,29 +71,23 @@
 <div id="title" class="screen">
   <div class="card">
     <h1>Lángos<br>Büfé</h1>
-    <div class="sub">A summer at the Balaton</div>
+    <div class="sub" data-t="subtitle"></div>
+    <div class="lang"><button data-lang="en">English</button><button data-lang="hu">Magyar</button></div>
     <div class="menu-icons" id="titleIcons"></div>
-    <div class="how">
-      <ol>
-        <li>Tap the dough crate to fry a lángos.</li>
-        <li>Tap it when golden to move it onto a plate.</li>
-        <li>Add the toppings shown, in any order.</li>
-        <li>Tap the plate, then the customer, or drag it over. Each item served cheers them up!</li>
-      </ol>
-    </div>
-    <button class="btn" id="playBtn">Play</button>
-    <div class="links"><button class="muteBtn"></button><a href="../">← All games</a></div>
-    <div class="ver">v1.4.0</div>
+    <div class="how"><ol data-th="how"></ol></div>
+    <button class="btn" id="playBtn" data-t="play"></button>
+    <div class="links"><button class="muteBtn"></button><a href="../" data-t="allGames"></a></div>
+    <div class="ver">v1.5.0</div>
   </div>
 </div>
 
 <div id="levels" class="screen" hidden>
   <div class="card">
-    <h2>A summer at the Balaton</h2>
+    <h2 data-t="subtitle"></h2>
     <div class="sub" id="lvTotal"></div>
     <div id="lvGrid"></div>
-    <button class="btn alt small" id="lvBack">Back</button>
-    <div class="links"><button id="resetBtn">Reset progress</button></div>
+    <button class="btn alt small" id="lvBack" data-t="back"></button>
+    <div class="links"><button id="resetBtn" data-t="reset"></button></div>
   </div>
 </div>
 
@@ -100,13 +97,13 @@
     <div class="sub" id="introLoc">Siófok</div>
     <div class="best" id="introBest"></div>
     <div class="goal">
-      <div><b id="introGoal">0 Ft</b><span>Goal</span></div>
-      <div><b id="introExpert">0 Ft</b><span>Expert goal</span></div>
-      <div><b id="introCust">0</b><span>Customers</span></div>
+      <div><b id="introGoal">0 Ft</b><span data-t="goal"></span></div>
+      <div><b id="introExpert">0 Ft</b><span data-t="expert"></span></div>
+      <div><b id="introCust">0</b><span data-t="customers"></span></div>
     </div>
     <div id="introNew"></div>
-    <button class="btn" id="startBtn">Open the büfé!</button>
-    <button class="btn alt small" id="introBack">Levels</button>
+    <button class="btn" id="startBtn" data-t="start"></button>
+    <button class="btn alt small" id="introBack" data-t="levels"></button>
   </div>
 </div>
 
@@ -114,24 +111,24 @@
   <div class="card">
     <h2 id="sumTitle">Day complete!</h2>
     <div class="stars" id="sumStars"></div>
-    <div class="stat"><span>Earned today</span><b id="sumEarned"></b></div>
-    <div class="stat"><span>Goal</span><span id="sumGoal"></span></div>
-    <div class="stat"><span>Happy customers</span><span id="sumServed"></span></div>
-    <div class="stat"><span>Walked away</span><span id="sumLost"></span></div>
-    <div class="stat"><span>Best combo</span><span id="sumCombo"></span></div>
+    <div class="stat"><span data-t="earned"></span><b id="sumEarned"></b></div>
+    <div class="stat"><span data-t="goal"></span><span id="sumGoal"></span></div>
+    <div class="stat"><span data-t="happy"></span><span id="sumServed"></span></div>
+    <div class="stat"><span data-t="walked"></span><span id="sumLost"></span></div>
+    <div class="stat"><span data-t="bestCombo"></span><span id="sumCombo"></span></div>
     <p id="sumMsg"></p>
-    <button class="btn" id="sumNext">Next day</button>
-    <div class="row2"><button class="btn alt small" id="sumRetry">Retry</button><button class="btn alt small" id="sumLevels">Levels</button></div>
+    <button class="btn" id="sumNext" data-t="next"></button>
+    <div class="row2"><button class="btn alt small" id="sumRetry" data-t="retry"></button><button class="btn alt small" id="sumLevels" data-t="levels"></button></div>
   </div>
 </div>
 
 <div id="pause" class="screen" hidden>
   <div class="card">
-    <h2>Paused</h2>
-    <button class="btn" id="resumeBtn">Resume</button>
-    <button class="btn alt small" id="restartBtn">Restart day</button>
-    <button class="btn warn small" id="quitBtn">Levels</button>
-    <div class="links"><button class="muteBtn"></button><a href="../">← All games</a></div>
+    <h2 data-t="paused"></h2>
+    <button class="btn" id="resumeBtn" data-t="resume"></button>
+    <button class="btn alt small" id="restartBtn" data-t="restart"></button>
+    <button class="btn warn small" id="quitBtn" data-t="levels"></button>
+    <div class="links"><button class="muteBtn"></button><a href="../" data-t="allGames"></a></div>
   </div>
 </div>
 
@@ -181,39 +178,127 @@ const EXTRAS = {
 };
 const LANGOS_PRICE = 600;
 const LOCS = ['Siófok', 'Balatonfüred', 'Tihany', 'Badacsony', 'Keszthely'];
+// what each day adds to the menu (names and descriptions are in I18N)
 const NEW_ON = {
-  1: [['langos', 'Lángos', 'Tap the fryer to drop in the dough. Tap it when golden to move it to a plate. Leave it too long and it burns!'],
-      ['garlic', 'Fokhagyma', 'Garlic sauce. Most people want it.'],
-      ['cream', 'Tejföl', 'Sour cream. Add the toppings shown, in any order.']],
-  2: [['cheese', 'Sajt', 'Grated cheese, the third classic.']],
-  3: [['szorp', 'Málnaszörp', 'Raspberry soda. Tap the jug to pour a glass, then serve it.']],
-  4: [['ham', 'Sonka', 'Ham, for the hungry.']],
-  5: [['hekk', 'Hekk', 'The Balaton classic. Tap the hekk fryer, wait until golden, then serve. Don\'t forget it!']],
-  6: [['onion', 'Lilahagyma', 'Red onion rings.']],
-  7: [['corn', 'Főtt kukorica', 'Boiled corn on the cob. Tap the pot, serve when ready.']],
-  8: [['sausage', 'Kolbász', 'Paprika sausage slices.']],
-  10: [['ice_van', 'Vaníliás jégkrém', 'Ice lollies, straight from the freezer: tap one, then tap the customer.'],
-       ['ice_choc', 'Csokis jégkrém', 'Chocolate-dipped. Check which one they want!']],
-  12: [['limo', 'Limonádé', 'Fresh lemonade, poured from its own jug.']],
-  14: [['coffee', 'Kávé', 'An espresso for the grown-ups. Tap the machine and wait a moment.']],
-  16: [['ice_straw', 'Epres jégkrém', 'Strawberry ice lolly, the summer favourite.']],
+  1: ['langos', 'garlic', 'cream'], 2: ['cheese'], 3: ['szorp'], 4: ['ham'], 5: ['hekk'], 6: ['onion'], 7: ['corn'], 8: ['sausage'],
+  10: ['ice_van', 'ice_choc'], 12: ['limo'], 14: ['coffee'], 16: ['ice_straw'],
 };
 // equipment comes with the days: each entry in days adds one level of the upgrade
 const UPGRADES = [
-  { id: 'plates', icon: '🍽️', name: 'Third plate', desc: 'Make 3 lángos at once.', days: [3] },
-  { id: 'umbrella', icon: '⛱️', name: 'Beach umbrella', desc: 'Shade! Customers wait 15% longer.', days: [4, 15] },
-  { id: 'fryslot', icon: '🍳', name: 'Third fryer basket', desc: 'Fry 3 lángos at once.', days: [5] },
-  { id: 'cups', icon: '🥤', name: 'Second glass', desc: 'Pour 2 drinks at once.', days: [6] },
-  { id: 'oil', icon: '🔥', name: 'Hotter oil', desc: 'Lángos and hekk fry 20% faster.', days: [8, 13] },
-  { id: 'hekkslot', icon: '🐟', name: 'Bigger hekk fryer', desc: 'Fry 2 fish at once.', days: [9] },
-  { id: 'radio', icon: '📻', name: 'Retro radio', desc: 'Summer hits: +25% tips.', days: [11] },
-  { id: 'pot', icon: '🌽', name: 'Bigger corn pot', desc: 'Boil 2 corn at once.', days: [11] },
+  { id: 'plates', icon: '🍽️', days: [3] },
+  { id: 'umbrella', icon: '⛱️', days: [4, 15] },
+  { id: 'fryslot', icon: '🍳', days: [5] },
+  { id: 'cups', icon: '🥤', days: [6] },
+  { id: 'oil', icon: '🔥', days: [8, 13] },
+  { id: 'hekkslot', icon: '🐟', days: [9] },
+  { id: 'radio', icon: '📻', days: [11] },
+  { id: 'pot', icon: '🌽', days: [11] },
 ];
 const LAST_DAY = 20;
 const SLOT_X = [52, 151, 250, 349];
 const SKIN = ['#f6d3b3', '#eabf98', '#d9a27a', '#b97d55', '#8a5a3b', '#f3c9a8', '#ffdcc2'];
 const HAIR = ['#2b1b10', '#5a3a1e', '#a0692e', '#e3c16f', '#c9c9c9', '#8b2a1a', '#151515'];
 const SHIRT = ['#e74c3c', '#3498db', '#f1c40f', '#2ecc71', '#9b59b6', '#ff8fab', '#1abc9c', '#f39c12', '#ffffff', '#34495e'];
+
+// ---------------------------------------------------------------- language
+const I18N = {
+  en: {
+    subtitle: 'A summer at the Balaton', play: 'Play', allGames: '← All games', soundOn: '🔊 Sound on', soundOff: '🔇 Sound off',
+    how: '<li>Tap the fryer to fry a lángos.</li><li>Tap it when golden to move it onto a plate.</li><li>Add the toppings shown, in any order.</li><li>Tap the plate, then the customer, or drag it over. Each item served cheers them up!</li>',
+    back: 'Back', reset: 'Reset progress', resetConfirm: 'Reset all progress? Your stars will be lost.',
+    goal: 'Goal', expert: 'Expert goal', customers: 'Customers', start: 'Open the büfé!', levels: 'Levels',
+    earned: 'Earned today', happy: 'Happy customers', walked: 'Walked away', bestCombo: 'Best combo', next: 'Next day', retry: 'Retry',
+    paused: 'Paused', resume: 'Resume', restart: 'Restart day',
+    day: n => 'Day ' + n, lastDay: ' – last day of summer!', best: 'Best:', newMenu: 'New on the menu!', newGear: 'New equipment!',
+    busier: 'Busier than yesterday. Keep the queue moving!',
+    champion: 'Summer champion!', dayDone: n => 'Day ' + n + ' complete!', notQuite: 'Not quite…', expertOf: x => '(expert ' + x + ')',
+    needMore: x => 'You need ' + x + ' more to pass. Try again!',
+    perfectLast: 'Three stars on the last day: the whole lake knows your lángos!', perfect: 'Perfect day! The beach is buzzing about your büfé.',
+    newBest: 'New best! ', for2: 'Hit the expert goal for 2 stars.', for3: 'Let nobody walk away for the 3rd star.',
+    hComing: 'Customers are coming…', hSel: 'Add the toppings shown, then tap the customer', hDone: 'Golden! Tap the lángos to put it on a plate',
+    hBurnt: 'Burnt! Tap it to throw it away', hPlate: 'Tap a plate to pick it up, then tap the customer', hCook: 'Frying… wait until it turns golden',
+    hStart: 'Tap the fryer to drop in a lángos',
+    noPlate: 'No free plate!', fryFirst: 'Fry a lángos first!', wrongTop: 'Wrong toppings!', notMine: 'Not mine!', yum: 'Yum! ♥',
+    combo: n => 'Combo ×' + n, leftHungry: 'Left hungry…',
+    st: { fry: 'LÁNGOS', hekk: 'HEKK', coffee: 'COFFEE', cups: 'DRINKS', corn: 'CORN', ice: 'ICE LOLLIES' },
+    jug: { szorp: 'SODA', limo: 'LEMON' },
+    food: {
+      langos: 'Lángos', garlic: 'Garlic', cream: 'Sour cream', cheese: 'Cheese', ham: 'Ham', onion: 'Red onion', sausage: 'Sausage',
+      szorp: 'Raspberry soda', hekk: 'Hekk', corn: 'Corn on the cob', ice_van: 'Vanilla ice lolly', ice_choc: 'Chocolate ice lolly',
+      limo: 'Lemonade', coffee: 'Coffee', ice_straw: 'Strawberry ice lolly',
+    },
+    desc: {
+      langos: 'Hungarian fried dough. Tap the fryer to drop one in, tap it when golden to move it to a plate. Leave it too long and it burns!',
+      garlic: 'Garlic sauce (fokhagyma). Most people want it.', cream: 'Sour cream (tejföl). Add the toppings shown, in any order.',
+      cheese: 'Grated cheese (sajt), the third classic.', szorp: 'Raspberry soda (málnaszörp). Tap the jug to pour a glass, then serve it.',
+      ham: 'Ham (sonka), for the hungry.', hekk: 'Fried hake, the Balaton classic. Tap the hekk fryer, wait until golden, then serve. Don\'t forget it!',
+      onion: 'Red onion rings (lilahagyma).', corn: 'Boiled corn (főtt kukorica). Tap the pot, serve when ready.', sausage: 'Paprika sausage slices (kolbász).',
+      ice_van: 'Ice lollies, straight from the freezer: tap one, then tap the customer.', ice_choc: 'Chocolate-dipped. Check which one they want!',
+      limo: 'Fresh lemonade, poured from its own jug.', coffee: 'An espresso for the grown-ups. Tap the machine and wait a moment.',
+      ice_straw: 'Strawberry ice lolly, the summer favourite.',
+    },
+    up: {
+      plates: ['Third plate', 'Make 3 lángos at once.'], umbrella: ['Beach umbrella', 'Shade! Customers wait 15% longer.'],
+      fryslot: ['Third fryer basket', 'Fry 3 lángos at once.'], cups: ['Second glass', 'Pour 2 drinks at once.'],
+      oil: ['Hotter oil', 'Lángos and hekk fry 20% faster.'], hekkslot: ['Bigger hekk fryer', 'Fry 2 fish at once.'],
+      radio: ['Retro radio', 'Summer hits: +25% tips.'], pot: ['Bigger corn pot', 'Boil 2 corn at once.'],
+    },
+  },
+  hu: {
+    subtitle: 'Egy nyár a Balatonon', play: 'Játék', allGames: '← Összes játék', soundOn: '🔊 Hang be', soundOff: '🔇 Hang ki',
+    how: '<li>Koppints a sütőre, hogy lángost süss.</li><li>Ha aranybarna, koppints rá, és tányérra kerül.</li><li>Tedd rá a kért feltéteket, bármilyen sorrendben.</li><li>Koppints a tányérra, majd a vendégre, vagy húzd oda. Minden kiszolgált tétel felvidítja őket!</li>',
+    back: 'Vissza', reset: 'Haladás törlése', resetConfirm: 'Biztosan törlöd? Minden csillagod elvész.',
+    goal: 'Cél', expert: 'Mesterszint', customers: 'Vendég', start: 'Nyisd ki a büfét!', levels: 'Napok',
+    earned: 'Mai bevétel', happy: 'Elégedett vendégek', walked: 'Elment éhesen', bestCombo: 'Legjobb kombó', next: 'Következő nap', retry: 'Újra',
+    paused: 'Szünet', resume: 'Folytatás', restart: 'Nap újrakezdése',
+    day: n => n + '. nap', lastDay: ' – a nyár utolsó napja!', best: 'Legjobb:', newMenu: 'Új az étlapon!', newGear: 'Új felszerelés!',
+    busier: 'Nagyobb a forgalom, mint tegnap. Ne torlódjon fel a sor!',
+    champion: 'A nyár bajnoka!', dayDone: n => n + '. nap teljesítve!', notQuite: 'Majdnem…', expertOf: x => '(mesterszint: ' + x + ')',
+    needMore: x => 'Még ' + x + ' hiányzott. Próbáld újra!',
+    perfectLast: 'Három csillag az utolsó napon: az egész Balaton ismeri a lángosodat!', perfect: 'Tökéletes nap! Az egész strand a büfédről beszél.',
+    newBest: 'Új rekord! ', for2: 'Érd el a mesterszintet a 2 csillagért.', for3: 'A 3. csillaghoz senki ne menjen el éhesen.',
+    hComing: 'Jönnek a vendégek…', hSel: 'Tedd rá a feltéteket, aztán koppints a vendégre', hDone: 'Aranybarna! Koppints rá, hogy tányérra kerüljön',
+    hBurnt: 'Megégett! Koppints rá, hogy kidobd', hPlate: 'Koppints a tányérra, aztán a vendégre', hCook: 'Sül… várd meg, míg aranybarna lesz',
+    hStart: 'Koppints a sütőre, hogy lángost süss',
+    noPlate: 'Nincs szabad tányér!', fryFirst: 'Előbb süss egy lángost!', wrongTop: 'Rossz feltétek!', notMine: 'Nem ezt kértem!', yum: 'Nyami! ♥',
+    combo: n => 'Kombó ×' + n, leftHungry: 'Éhesen távozott…',
+    st: { fry: 'LÁNGOS', hekk: 'HEKK', coffee: 'KÁVÉ', cups: 'ITALOK', corn: 'KUKORICA', ice: 'JÉGKRÉM' },
+    jug: { szorp: 'SZÖRP', limo: 'LIMO' },
+    food: {
+      langos: 'Lángos', garlic: 'Fokhagyma', cream: 'Tejföl', cheese: 'Sajt', ham: 'Sonka', onion: 'Lilahagyma', sausage: 'Kolbász',
+      szorp: 'Málnaszörp', hekk: 'Hekk', corn: 'Főtt kukorica', ice_van: 'Vaníliás jégkrém', ice_choc: 'Csokis jégkrém',
+      limo: 'Limonádé', coffee: 'Kávé', ice_straw: 'Epres jégkrém',
+    },
+    desc: {
+      langos: 'Koppints a sütőre, hogy beledobd a tésztát. Ha aranybarna, koppints rá, és tányérra kerül. Ha túl sokáig hagyod, megég!',
+      garlic: 'Fokhagymás lé. A legtöbben kérnek rá.', cream: 'A kért feltéteket bármilyen sorrendben teheted rá.',
+      cheese: 'Reszelt sajt, a harmadik klasszikus.', szorp: 'Koppints a kancsóra, hogy tölts egy pohárral, aztán szolgáld fel.',
+      ham: 'Az éheseknek.', hekk: 'A balatoni klasszikus. Koppints a hekksütőre, várd meg, míg aranybarna, aztán szolgáld fel. Ne felejtsd ott!',
+      onion: 'Vékony hagymakarikák.', corn: 'Koppints a fazékra, és szolgáld fel, ha megfőtt.', sausage: 'Paprikás kolbászkarikák.',
+      ice_van: 'Egyenesen a fagyasztóból: koppints rá, aztán a vendégre.', ice_choc: 'Csokiba mártva. Figyeld, melyiket kérik!',
+      limo: 'Friss limonádé, saját kancsóból.', coffee: 'Egy presszó a felnőtteknek. Koppints a gépre, és várj egy pillanatot.',
+      ice_straw: 'A nyár kedvence.',
+    },
+    up: {
+      plates: ['Harmadik tányér', 'Egyszerre 3 lángos készülhet.'], umbrella: ['Napernyő', 'Árnyék! A vendégek 15%-kal tovább várnak.'],
+      fryslot: ['Harmadik sütőkosár', 'Egyszerre 3 lángost süthetsz.'], cups: ['Második pohár', 'Egyszerre 2 italt tölthetsz.'],
+      oil: ['Forróbb olaj', 'A lángos és a hekk 20%-kal gyorsabban sül.'], hekkslot: ['Nagyobb hekksütő', 'Egyszerre 2 halat süthetsz.'],
+      radio: ['Retró rádió', 'Nyári slágerek: +25% borravaló.'], pot: ['Nagyobb kukoricás fazék', 'Egyszerre 2 kukoricát főzhetsz.'],
+    },
+  },
+};
+let lang = 'en';
+try { lang = localStorage.getItem('langos-bufe.lang') || ((navigator.language || '').toLowerCase().startsWith('hu') ? 'hu' : 'en'); } catch (e) {}
+if (!I18N[lang]) lang = 'en';
+function T(key, ...args) { const v = I18N[lang][key]; return typeof v === 'function' ? v(...args) : v; }
+const foodName = id => I18N[lang].food[id];
+function applyLang() {
+  document.documentElement.lang = lang;
+  document.querySelectorAll('[data-t]').forEach(e => e.textContent = T(e.dataset.t));
+  document.querySelectorAll('[data-th]').forEach(e => e.innerHTML = T(e.dataset.th));
+  document.querySelectorAll('.lang button').forEach(b => b.classList.toggle('on', b.dataset.lang === lang));
+  updateMute();
+}
 
 // ---------------------------------------------------------------- save
 const SAVE_KEY = 'langos-bufe.save';
@@ -439,7 +524,7 @@ const sfx = {
   combo: () => { [784, 988, 1175, 1568].forEach((f, i) => tone(f, 0.12, 'triangle', 0.09, 0, i * 0.06)); },
 };
 function updateMute() {
-  document.querySelectorAll('.muteBtn').forEach(b => b.textContent = muted ? '🔇 Sound off' : '🔊 Sound on');
+  document.querySelectorAll('.muteBtn').forEach(b => b.textContent = muted ? T('soundOff') : T('soundOn'));
 }
 document.querySelectorAll('.muteBtn').forEach(b => b.onclick = () => {
   muted = !muted; updateMute(); audio();
@@ -964,7 +1049,6 @@ function drawCounter() {
 }
 
 // ---------------------------------------------------------------- kitchen drawing
-const LABELS = { fry: 'LÁNGOS', hekk: 'HEKK', coffee: 'KÁVÉ', cups: 'ITALOK', corn: 'KUKORICA', ice: 'JÉGKRÉM' };
 function panel(r, fill = '#f8fafb', stroke = '#d7dfe4', rad = 12) {
   ctx.save(); ctx.shadowColor = 'rgba(40,60,70,.16)'; ctx.shadowBlur = 6; ctx.shadowOffsetY = 2;
   rr(r[0], r[1], r[2], r[3], rad); ctx.fillStyle = fill; ctx.fill(); ctx.restore();
@@ -994,10 +1078,10 @@ function drawKitchen() {
   K.plates.forEach((r, i) => drawPlate(r, G.plates[i], i));
   drawTrash(K.trash);
   K.tops.forEach((t, i) => {
-    const r = t.r, tp = TOPPINGS.find(x => x.id === t.id), pressed = flash.top === t.id && flash.t > 0;
+    const r = t.r, name = foodName(t.id), pressed = flash.top === t.id && flash.t > 0;
     panel(r, '#ffffff');
     drawIcon(t.id, r[0] + r[2] / 2, r[1] + 32 + (pressed ? 2 : 0), pressed ? 36 : 40);
-    text(tp.name, r[0] + r[2] / 2, r[1] + r[3] - 11, tp.name.length > 8 ? 9.5 : 10.5, '#6b4a2a');
+    text(name, r[0] + r[2] / 2, r[1] + r[3] - 11, name.length > 8 ? 9.5 : 10.5, '#6b4a2a');
   });
   for (const k in K.st) drawStation(k, K.st[k]);
 }
@@ -1044,7 +1128,7 @@ function oilFill(path, x0, y0, x1, y1) {
 }
 function drawStation(k, st) {
   panel(st.r, '#f4f7f9');
-  text(LABELS[k], st.r[0] + st.r[2] / 2, st.r[1] + st.r[3] - 9, 8.5, '#93a2ad', 'center', '800');
+  text(I18N[lang].st[k], st.r[0] + st.r[2] / 2, st.r[1] + st.r[3] - 9, 8.5, '#93a2ad', 'center', '800');
   if (k === 'fry') st.slots.forEach((r, i) => {
     const cx = r[0] + r[2] / 2, cy = r[1] + 32, s = G.fry[i];
     circle(cx, cy, 25); ctx.fillStyle = '#3c4349'; ctx.fill();
@@ -1098,7 +1182,7 @@ function drawStation(k, st) {
       ctx.fillStyle = 'rgba(255,255,255,.45)'; rr(cx - 8, r[1] + 8, 3, 30, 1.5); ctx.fill();
       ctx.fillStyle = '#5b646c'; rr(cx - 3, r[1] + 44, 6, 8, 2); ctx.fill();
       if (f.id === 'limo') drawLemon(cx + 4, r[1] + 26, 0.9);
-      text(f.id === 'limo' ? 'LIMO' : 'SZÖRP', cx, r[1] + 61, 7.5, '#6b7a85', 'center', '800');
+      text(I18N[lang].jug[f.id], cx, r[1] + 61, 7.5, '#6b7a85', 'center', '800');
     });
     st.slots.forEach((r, i) => {
       const cx = r[0] + r[2] / 2, cy = r[1] + 36, s = G.cups[i];
@@ -1146,7 +1230,7 @@ function drawHUD() {
   const g = ctx.createLinearGradient(0, y, 0, y + 44);
   g.addColorStop(0, '#2385b5'); g.addColorStop(1, '#17658c');
   ctx.fillStyle = g; ctx.fillRect(0, y, W, 44);
-  text('Day ' + level, 10, y + 15, 16, '#fff', 'left', '800');
+  text(T('day', level), 10, y + 15, 16, '#fff', 'left', '800');
   text(LOCS[locIdx(level)], 10, y + 32, 11, '#bfe6f7', 'left', '600');
   // money bar
   const bx = 112, bw = 150, by = y + 27;
@@ -1163,7 +1247,7 @@ function drawHUD() {
   ctx.fillStyle = '#fff'; circle(286, y + 15, 5); ctx.fill(); rr(279, y + 21, 14, 11, 5); ctx.fill();
   text('' + left, 298, y + 22, 15, '#fff', 'left', '800');
   // combo
-  if (G.streak >= 2) text('Combo ×' + G.streak, 286, y + 39, 9, '#ffe27a', 'left', '700');
+  if (G.streak >= 2) text(T('combo', G.streak), 286, y + 39, 9, '#ffe27a', 'left', '700');
   // pause
   rr(356, y + 6, 36, 32, 8); ctx.fillStyle = 'rgba(255,255,255,.18)'; ctx.fill();
   ctx.fillStyle = '#fff'; ctx.fillRect(367, y + 14, 5, 16); ctx.fillRect(376, y + 14, 5, 16);
@@ -1172,13 +1256,13 @@ function drawHUD() {
 // ---------------------------------------------------------------- hints
 function hint() {
   if (screen !== 'play' || level > 2) return '';
-  if (!G.cust.some(c => c && c.state === 'wait')) return G.t < 3 ? 'Customers are coming…' : '';
-  if (G.sel && G.sel.k === 'plate') return 'Add the toppings shown, then tap the customer';
-  if (G.fry.some(s => s.s === 'done')) return 'Golden! Tap the lángos to put it on a plate';
-  if (G.fry.some(s => s.s === 'burnt')) return 'Burnt! Tap it to throw it away';
-  if (G.plates.some(p => p.l)) return 'Tap a plate to pick it up, then tap the customer';
-  if (G.fry.some(s => s.s === 'cook')) return 'Frying… wait until it turns golden';
-  return 'Tap the fryer to drop in a lángos';
+  if (!G.cust.some(c => c && c.state === 'wait')) return G.t < 3 ? T('hComing') : '';
+  if (G.sel && G.sel.k === 'plate') return T('hSel');
+  if (G.fry.some(s => s.s === 'done')) return T('hDone');
+  if (G.fry.some(s => s.s === 'burnt')) return T('hBurnt');
+  if (G.plates.some(p => p.l)) return T('hPlate');
+  if (G.fry.some(s => s.s === 'cook')) return T('hCook');
+  return T('hStart');
 }
 
 // ---------------------------------------------------------------- effects
@@ -1223,7 +1307,7 @@ function trashSlot(k, i) {
 }
 function langosToPlate(i) {
   const pi = G.plates.findIndex(p => !p.l);
-  if (pi < 0) { sfx.bad(); fx(W / 2, 430, 'No free plate!', '#e53935', 14); return; }
+  if (pi < 0) { sfx.bad(); fx(W / 2, 430, T('noPlate'), '#e53935', 14); return; }
   G.plates[pi].l = { top: [], seed: Math.random() * 100 };
   G.fry[i].s = 'empty'; G.fry[i].t = 0;
   G.sel = { k: 'plate', i: pi };
@@ -1231,7 +1315,7 @@ function langosToPlate(i) {
 }
 function addTopping(id) {
   const pi = G.sel && G.sel.k === 'plate' && G.plates[G.sel.i].l ? G.sel.i : G.plates.findIndex(p => p.l);
-  if (pi < 0) { sfx.bad(); fx(W / 2, 430, 'Fry a lángos first!', '#e53935', 14); return; }
+  if (pi < 0) { sfx.bad(); fx(W / 2, 430, T('fryFirst'), '#e53935', 14); return; }
   const l = G.plates[pi].l;
   if (l.top.length >= 4 || l.top.includes(id)) { sfx.bad(); return; }
   l.top.push(id); G.sel = { k: 'plate', i: pi };
@@ -1245,7 +1329,7 @@ function serve(sel, c) {
   const o = c.order.find(o => !o.done && o.type === it.type && (it.type !== 'langos' || sameTops(o.top, it.top)));
   if (!o) {
     c.shake = 0.35; sfx.bad();
-    fx(c.x, 150, it.type === 'langos' && c.order.some(o => o.type === 'langos' && !o.done) ? 'Wrong toppings!' : 'Not mine!', '#e53935', 14);
+    fx(c.x, 150, it.type === 'langos' && c.order.some(o => o.type === 'langos' && !o.done) ? T('wrongTop') : T('notMine'), '#e53935', 14);
     return false;
   }
   o.done = true; consume(sel); sfx.serve();
@@ -1254,7 +1338,7 @@ function serve(sel, c) {
     // partial delivery: the customer is happier and will wait longer
     const before = c.pat;
     c.pat = Math.min(c.maxPat, c.pat + c.maxPat * 0.3);
-    if (c.pat - before > 0.5) fx(c.x, 150, 'Yum! ♥', '#ff9ec4', 15);
+    if (c.pat - before > 0.5) fx(c.x, 150, T('yum'), '#ff9ec4', 15);
   }
   return true;
 }
@@ -1268,7 +1352,7 @@ function finish(c) {
   G.earned += bill + tip + combo; G.served++;
   c.state = 'out';
   fx(c.x, 140, '+' + fmt(bill + tip), '#ffe27a', 18);
-  if (combo) { fx(c.x, 118, 'Combo ×' + G.streak + '!', '#7fffa0', 14); sfx.combo(); }
+  if (combo) { fx(c.x, 118, T('combo', G.streak) + '!', '#7fffa0', 14); sfx.combo(); }
   else sfx.cash();
 }
 
@@ -1401,7 +1485,7 @@ function update(dt) {
       if (Math.sign(c.tx - c.x) !== dir) { c.x = c.tx; c.state = 'wait'; sfx.bell(); }
     } else if (c.state === 'wait') {
       c.pat -= dt;
-      if (c.pat <= 0) { c.state = 'out'; c.angry = true; G.lost++; G.streak = 0; sfx.angry(); fx(c.x, 150, 'Left hungry…', '#ff8a80', 15); }
+      if (c.pat <= 0) { c.state = 'out'; c.angry = true; G.lost++; G.streak = 0; sfx.angry(); fx(c.x, 150, T('leftHungry'), '#ff8a80', 15); }
     } else {
       const dir = Math.sign(c.exitX - c.x); c.x += dir * (c.angry ? 300 : 220) * dt;
       if ((dir > 0 && c.x >= c.exitX) || (dir < 0 && c.x <= c.exitX)) G.cust[i] = null;
@@ -1511,24 +1595,24 @@ function newRow(icon, name, desc) {
 function goIntro() {
   screen = 'intro'; G = newDayState(false);
   const d = level;
-  $('introTitle').textContent = 'Day ' + d + (d === LAST_DAY ? ' – last day of summer!' : '');
+  $('introTitle').textContent = T('day', d) + (d === LAST_DAY ? T('lastDay') : '');
   $('introLoc').textContent = LOCS[locIdx(d)] + ', Balaton';
-  $('introBest').innerHTML = save.stars[d] ? 'Best: <span>' + starHtml(save.stars[d]) + '</span>' : '';
+  $('introBest').innerHTML = save.stars[d] ? T('best') + ' <span>' + starHtml(save.stars[d]) + '</span>' : '';
   $('introGoal').textContent = fmt(G.goals.goal);
   $('introExpert').textContent = fmt(G.goals.expert);
   $('introCust').textContent = custCount(d);
   const box = $('introNew'); box.innerHTML = '';
   const news = NEW_ON[d] || [], gear = UPGRADES.filter(u => u.days.includes(d));
   if (news.length) {
-    const h = document.createElement('p'); h.innerHTML = '<b>New on the menu!</b>'; box.appendChild(h);
-    for (const [id, name, desc] of news) box.appendChild(newRow(iconCanvas(id, 40), name, desc));
+    const h = document.createElement('p'); h.innerHTML = '<b>' + T('newMenu') + '</b>'; box.appendChild(h);
+    for (const id of news) box.appendChild(newRow(iconCanvas(id, 40), foodName(id), I18N[lang].desc[id]));
   }
   if (gear.length) {
-    const h = document.createElement('p'); h.innerHTML = '<b>New equipment!</b>'; box.appendChild(h);
-    for (const u of gear) box.appendChild(newRow(u.icon, u.name + (u.days.indexOf(d) ? ' ×' + (u.days.indexOf(d) + 1) : ''), u.desc));
+    const h = document.createElement('p'); h.innerHTML = '<b>' + T('newGear') + '</b>'; box.appendChild(h);
+    for (const u of gear) { const [nm, ds] = I18N[lang].up[u.id]; box.appendChild(newRow(u.icon, nm + (u.days.indexOf(d) ? ' ×' + (u.days.indexOf(d) + 1) : ''), ds)); }
   }
   if (!news.length && !gear.length) {
-    const p = document.createElement('p'); p.textContent = 'Busier than yesterday. Keep the queue moving!'; box.appendChild(p);
+    const p = document.createElement('p'); p.textContent = T('busier'); box.appendChild(p);
   }
   show('intro');
 }
@@ -1549,24 +1633,28 @@ function endDay() {
     save.unlocked = Math.max(save.unlocked, Math.min(LAST_DAY, d + 1));
     persist();
   }
-  $('sumTitle').textContent = pass ? (d === LAST_DAY ? 'Summer champion!' : 'Day ' + d + ' complete!') : 'Not quite…';
+  $('sumTitle').textContent = pass ? (d === LAST_DAY ? T('champion') : T('dayDone', d)) : T('notQuite');
   $('sumStars').innerHTML = starHtml(stars);
   $('sumEarned').textContent = fmt(G.earned);
-  $('sumGoal').textContent = fmt(goal) + ' (expert ' + fmt(expert) + ')';
+  $('sumGoal').textContent = fmt(goal) + ' ' + T('expertOf', fmt(expert));
   $('sumServed').textContent = G.served;
   $('sumLost').textContent = G.lost;
   $('sumCombo').textContent = G.bestStreak >= 2 ? '×' + G.bestStreak : '–';
-  $('sumMsg').textContent = !pass ? 'You need ' + fmt(goal - G.earned) + ' more to pass. Try again!'
-    : stars === 3 ? (d === LAST_DAY ? 'Three stars on the last day: the whole lake knows your lángos!' : 'Perfect day! The beach is buzzing about your büfé.')
-    : (stars > prev && prev ? 'New best! ' : '') + (stars === 1 ? 'Hit the expert goal for 2 stars.' : 'Let nobody walk away for the 3rd star.');
+  $('sumMsg').textContent = !pass ? T('needMore', fmt(goal - G.earned))
+    : stars === 3 ? (d === LAST_DAY ? T('perfectLast') : T('perfect'))
+    : (stars > prev && prev ? T('newBest') : '') + (stars === 1 ? T('for2') : T('for3'));
   $('sumNext').hidden = !pass || d === LAST_DAY;
   show('summary');
 }
 
+document.querySelectorAll('.lang button').forEach(b => b.onclick = () => {
+  lang = b.dataset.lang; applyLang();
+  try { localStorage.setItem('langos-bufe.lang', lang); } catch (e) {}
+});
 $('playBtn').onclick = () => { audio(); goLevels(); };
 $('lvBack').onclick = () => goTitle();
 $('resetBtn').onclick = () => {
-  if (!confirm('Reset all progress? Your stars will be lost.')) return;
+  if (!confirm(T('resetConfirm'))) return;
   save = newSave(); persist(); goLevels();
 };
 $('startBtn').onclick = () => { audio(); startPlay(); };
@@ -1579,7 +1667,8 @@ $('restartBtn').onclick = () => startPlay();
 $('quitBtn').onclick = () => goLevels();
 document.addEventListener('visibilitychange', () => { if (document.hidden) pauseGame(); });
 
-for (const id of ['langos', 'garlic', 'cream', 'cheese', 'hekk', 'szorp', 'corn', 'ice_choc', 'coffee']) $('titleIcons').appendChild(iconCanvas(id, 36));
+for (const id of ['langos', 'garlic', 'cream', 'cheese', 'hekk', 'szorp', 'corn', 'ice_choc', 'coffee']) $('titleIcons').appendChild(iconCanvas(id, 32));
+applyLang();
 goTitle();
 </script>
 </body>
