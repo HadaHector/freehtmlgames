@@ -23,7 +23,7 @@ function insideTrack(x, z) {
 }
 
 function buildTerrain() {
-  const S = track.S, solid = S.filter(c => !c.loop && !c.gap && !c.bridge), gapC = trackAt((track.gap[0] + track.gap[1]) / 2).p;
+  const S = track.S, solid = S.filter(c => !c.gap && !c.bridge), gapC = trackAt((track.gap[0] + track.gap[1]) / 2).p;
   const W = GN + 1; heights = new Float32Array(W * W);
   const cols = [], rock = [hex(0xb9ab90), hex(0x9a9a88), hex(0x9c9676), hex(0xc06f42), hex(0x8f9aa8), hex(0x9a9478)];
   for (let j = 0; j < W; j++) for (let i = 0; i < W; i++) {
@@ -46,7 +46,7 @@ function buildTerrain() {
     if (!insideTrack(x, z)) { const a = lerp(75, 21, smooth(385, 428, z)); h = lerp(h, -9, smooth(a, a * 1.9, d1)); }
     // river under the big gap runs into the central lake
     const guard = smooth(13, 25, d1), rx = gapC[0] + Math.sin((z - gapC[2]) / 45) * 9 * smooth(15, 60, Math.abs(z - gapC[2]));
-    if (z < -120) h = lerp(h, -4, (1 - smooth(9, 19, Math.abs(x - rx))));
+    if (z < -120) h = lerp(h, -4, (1 - smooth(7, 16, Math.abs(x - rx))));
     h = lerp(h, -6, (1 - smooth(92, 136, Math.hypot(x + 120, (z + 42) * 1.05))) * guard);
     heights[j * W + i] = h; cols.push([col, rk]);
   }
@@ -74,20 +74,20 @@ function buildRoad() {
   const vcol = S.map((c, i) => { let s = [0, 0, 0]; for (let k = -10; k <= 10; k++) s = V.add(s, BIOMES[S[(i + k * 2 + 2 * N) % N].biome].ground, 1 / 21); return s; });
   S.forEach((c, i) => {
     if (c.biome === TOWN) vcol[i] = V.mix(vcol[i], hex(0xb9b4aa), 0.85);
-    if (c.loop) vcol[i] = hex(0xffd23c); if (c.bridge) vcol[i] = hex(0xa9adb3); if (c.tunnel) vcol[i] = [0.5, 0.5, 0.53];
+    if (c.bridge) vcol[i] = hex(0xa9adb3); if (c.tunnel) vcol[i] = [0.5, 0.5, 0.53];
   });
   for (let i = 0; i < N; i++) {
     const a = S[i], b = S[(i + 1) % N];
     if (a.gap && b.gap) continue;
-    const dark = a.tunnel ? 0.62 : 1, flat = a.tunnel || a.loop, na = flat ? [0, 0, 0] : a.u, nb = flat ? [0, 0, 0] : b.u;
+    const dark = a.tunnel ? 0.62 : 1, na = a.tunnel ? [0, 0, 0] : a.u, nb = a.tunnel ? [0, 0, 0] : b.u;
     const strip = (tex, da, db, ha, hb, ea, eb, ga, gb, u0, u1, v0, v1, ca, cb, n1, n2) => {
       const B = batch(tex, a.p[0], a.p[2]);
       B.quad(B.v(onRoad(a, da, ha), n1, u0, v0, ca), B.v(onRoad(a, ea, ga), n1, u1, v0, ca), B.v(onRoad(b, eb, gb), n2, u1, v1, cb), B.v(onRoad(b, db, hb), n2, u0, v1, cb));
     };
     const v0 = -i / 8, v1 = -(i + 1) / 8, w = V.mul(W, dark);
     strip('road_' + a.tex, -a.hw, -b.hw, 0, 0, a.hw, b.hw, 0, 0, 0, 1, v0, v1, w, w, na, nb);
-    const deck = a.loop || a.bridge, ca = V.mul(vcol[i], dark), cb = V.mul(vcol[(i + 1) % N], dark), style = a.loop ? 'race' : a.bridge ? 'metal' : BIOMES[a.biome].rail;
-    const rc = a.bridge ? [1, 0.42, 0.32] : a.loop ? [0.7, 0.85, 1] : W;
+    const deck = a.bridge, ca = V.mul(vcol[i], dark), cb = V.mul(vcol[(i + 1) % N], dark), style = a.bridge ? 'metal' : BIOMES[a.biome].rail;
+    const rc = a.bridge ? [1, 0.42, 0.32] : W;
     for (const s of [-1, 1]) {
       const A = s * (a.hw + a.vg), Bd = s * (b.hw + b.vg), out = s < 0 ? V.mul(a.r, -1) : a.r;
       strip('ground', s * a.hw, s * b.hw, 0, 0, A, Bd, 0, 0, a.hw / 8, (a.hw + a.vg) / 8, i / 4, (i + 1) / 4, ca, cb, na, nb);
@@ -137,8 +137,6 @@ function gantry(s, reg, col, h = 7) {
 function buildScenery() {
   const S = track.S, W = [1, 1, 1], R = rng(2024), C = (cp, o = 0) => cpS[cp] + o;
   // --- on-road markings and ramps ---
-  for (const p of track.pads) decal(p.s, p.d, 4.4, 9, REG.boost, W, 1, 0.05);
-  for (const p of track.patches) decal(p.s, p.d, p.w, p.len, REG[p.type], W, 1, 0.035);
   decal(0, 0, 15, 3, [REG.checker[0], REG.checker[1], REG.checker[2], REG.checker[3]], W, 1, 0.045);
   for (const r of track.ramps) {
     const a = trackAt(r.s), e = trackAt(r.s + r.len), b = batch('atlas', a.p[0], a.p[2]), l = r.d - r.w / 2, q = r.d + r.w / 2, rg = REG.white;
@@ -149,10 +147,6 @@ function buildScenery() {
       for (const [x, sg] of [[l, -1], [q, 1]]) b.face(onRoad(c, x, 0), onRoad(d, x, 0), onRoad(d, x, h1), onRoad(c, x, h0), V.mul(c.r, sg), rg, hex(0x8a8f98));
     }
     b.face(onRoad(e, l, 0), onRoad(e, q, 0), onRoad(e, q, r.h), onRoad(e, l, r.h), e.t, REG.hazard, W);
-    if (r.ring) { // hoop to jump through
-      const c = trackAt(r.s + r.len + 15), B = batch('atlas', c.p[0], c.p[2]), P = a2 => onRoad(c, r.d + Math.cos(a2) * 5.6, 4.6 + Math.sin(a2) * 4.6);
-      for (let i = 0; i < 16; i++) bar(B, P(i / 16 * 6.2832), P((i + 1) / 16 * 6.2832), 0.6, i % 2 ? hex(0xff5a1f) : W);
-    }
   }
   gantry(0, REG.finish, hex(0x2b2f3a));
   track.checks.forEach(s => gantry(s, REG.check, hex(0x8fb8e0)));
@@ -198,11 +192,11 @@ function buildScenery() {
     for (let q = 0; q <= len; q += len / 4) box(b, fr, sd * 9, -4, q - len / 2, 0.3, 13.5, 0.3, hex(0xd8dce2));
     b.face(at(fr, -sd * 0.5, 9, -len / 2), at(fr, -sd * 0.5, 9, len / 2), at(fr, sd * 9.5, 10.4, len / 2), at(fr, sd * 9.5, 10.4, -len / 2), [0, 1, 0], REG.tent, W);
   };
-  stand(26, -1, 60); stand(-34, -1, 40); stand(track.loop[0] - 34, -1, 40);
+  stand(26, -1, 60); stand(-34, -1, 40); stand(C(30, 40), -1, 40);
 
   // --- things close to the road, for speed ---
   for (let i = 0; i < N; i += 1) {
-    const c = S[i]; if (c.tunnel || c.gap || c.loop || Math.abs(c.near) < 40) continue;
+    const c = S[i]; if (c.tunnel || c.gap) continue;
     const lamp = (d, col, h) => { const fr = roadFrame(c.s, d), b = batch('atlas', fr.o[0], fr.o[2]), sd = -Math.sign(d); box(b, fr, 0, -1.5, 0, 0.22, h + 1.5, 0.22, col); box(b, fr, sd * 1.3, h, 0, 2.8, 0.18, 0.2, col); box(b, fr, sd * 2.4, h - 0.12, 0, 0.8, 0.14, 0.4, [1, 0.95, 0.7]); };
     const e = c.hw + c.vg + 0.5;
     if (c.biome === TOWN && i % 14 === 0) lamp(i % 28 ? e : -e, hex(0x3c444c), 6.5);
@@ -247,13 +241,11 @@ function buildScenery() {
     for (const s of towers) { for (const sd of [-1, 1]) { const p = pt(s, sd, 0); bar(batch('atlas', p[0], p[2]), [p[0], -6, p[2]], V.add(p, [0, 23, 0]), 1.5, col); } for (const h of [11, 21]) bar(batch('atlas', ...[pt(s, 1, 0)[0], pt(s, 1, 0)[2]]), pt(s, -1, h), pt(s, 1, h), 1.2, col); }
     const cable = (s0, s1, h0, h1, sag) => { const q = 14; for (const sd of [-1, 1]) for (let i = 0; i < q; i++) { const f = k => { const v = k / q; return pt(lerp(s0, s1, v), sd, lerp(h0, h1, v) - sag * 4 * v * (1 - v)); }, p = f(i), o = f(i + 1), b = batch('atlas', p[0], p[2]); bar(b, p, o, 0.35, col); bar(b, pt(lerp(s0, s1, i / q), sd, 0), p, 0.12, hex(0xe8e8e8)); } };
     cable(towers[0], towers[1], 22, 22, 19); cable(a, towers[0], 1, 22, 2); cable(towers[1], e, 22, 1, 2); }
-  // loop supports
-  for (const f of [0.25, 0.4, 0.6, 0.75]) { const sd = f < 0.5 ? -1 : 1, c = trackAt(lerp(...track.loop, f)), p = onRoad(c, sd * (c.hw + c.vg)), b = batch('atlas', p[0], p[2]), out = V.mul([c.r[0], 0, c.r[2]], sd * 5); bar(b, p, [p[0] + out[0], heightAt(p[0] + out[0], p[2] + out[2]) - 1, p[2] + out[2]], 0.7, hex(0x3f7fd0)); }
   buildTunnel();
 
   // --- mass scenery by region ---
   for (let i = 0; i < N; i += 2) {
-    const c = S[i]; if (c.loop) continue;
+    const c = S[i];
     for (const sd of [-1, 1]) for (let k = 0; k < 2; k++) {
       const d = sd * (16 + Math.pow(R(), 1.6) * 75), q = R(), s = c.s + R() * 4;
       if (c.biome === BEACH) {
