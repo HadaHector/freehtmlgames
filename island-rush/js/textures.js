@@ -24,20 +24,13 @@ function tileBlobs(g, S, n, r0, r1, colour, seed) {
 
 function roadTex(kind) {
   return paint(256, 512, (g, W, H) => {
-    const base = { asphalt: '#5d6066', kerb: '#5d6066', dirt: '#b98a5c', snow: '#8d98a5', stunt: '#f07818' }[kind];
+    const base = { asphalt: '#5d6066', kerb: '#5d6066', dirt: '#b98a5c', snow: '#8d98a5' }[kind];
     g.fillStyle = base; g.fillRect(0, 0, W, H);
-    if (kind !== 'stunt') {
+    {
       speckle(g, 0, 0, W, H, 5000, 3, 0, 255, 0.055, 5);
       for (const x of [70, 186]) { const gr = g.createLinearGradient(x - 26, 0, x + 26, 0); gr.addColorStop(0, 'rgba(0,0,0,0)'); gr.addColorStop(0.5, 'rgba(0,0,0,.16)'); gr.addColorStop(1, 'rgba(0,0,0,0)'); g.fillStyle = gr; g.fillRect(x - 26, 0, 52, H); }
       // expansion joint, gives a sense of speed
       g.fillStyle = 'rgba(0,0,0,.14)'; g.fillRect(0, 250, W, 5);
-    }
-    if (kind === 'stunt') {
-      g.fillStyle = '#c95a08'; for (let y = 0; y < H; y += 64) g.fillRect(0, y, W, 5);
-      g.fillStyle = '#ffd23c'; g.fillRect(0, 0, 14, H); g.fillRect(W - 14, 0, 14, H);
-      g.fillStyle = 'rgba(255,255,255,.85)';
-      for (let y = 0; y < H; y += 128) { g.beginPath(); g.moveTo(98, y + 90); g.lineTo(128, y + 50); g.lineTo(158, y + 90); g.lineTo(158, y + 70); g.lineTo(128, y + 30); g.lineTo(98, y + 70); g.fill(); }
-      return;
     }
     if (kind === 'dirt') {
       speckle(g, 0, 0, W, H, 900, 6, 60, 140, 0.16, 8);
@@ -55,7 +48,7 @@ function roadTex(kind) {
 }
 
 function buildTextures() {
-  for (const k of ['asphalt', 'kerb', 'dirt', 'snow', 'stunt']) TEX['road_' + k] = makeTexture(roadTex(k), true);
+  for (const k of ['asphalt', 'kerb', 'dirt', 'snow']) TEX['road_' + k] = makeTexture(roadTex(k), true);
 
   TEX.ground = makeTexture(paint(256, 256, g => {
     g.fillStyle = '#d2d2d2'; g.fillRect(0, 0, 256, 256);
@@ -184,12 +177,6 @@ function buildTextures() {
     reg('bush', 768, 768, 128, 128, (w, h) => leaves(w, h, 64, 84, 50, 36, ['#28571f', '#377527', '#4a9132', '#69b244'], 200, 31));
     reg('puff', 896, 768, 128, 128, () => { const gr = g.createRadialGradient(64, 64, 4, 64, 64, 60); gr.addColorStop(0, 'rgba(255,255,255,.95)'); gr.addColorStop(0.5, 'rgba(255,255,255,.5)'); gr.addColorStop(1, 'rgba(255,255,255,0)'); g.fillStyle = gr; g.fillRect(0, 0, 128, 128); });
     // row at 896
-    reg('boost', 0, 896, 128, 128, (w, h) => { g.fillStyle = 'rgba(10,40,90,.8)'; g.fillRect(0, 0, w, h); for (let k = 0; k < 3; k++) { g.fillStyle = ['#fff', '#7ff0ff', '#22b8ff'][k]; const y = 8 + k * 40; g.beginPath(); g.moveTo(64, y); g.lineTo(118, y + 34); g.lineTo(118, y + 52 - 14); g.lineTo(64, y + 20); g.lineTo(10, y + 38); g.lineTo(10, y + 34); g.fill(); } g.strokeStyle = '#7ff0ff'; g.lineWidth = 6; g.strokeRect(3, 3, w - 6, h - 6); });
-    reg('oil', 128, 896, 128, 128, () => { const R = rng(4); for (const [c, s] of [['rgba(12,10,18,.9)', 1], ['rgba(90,50,140,.35)', 0.6], ['rgba(40,150,150,.3)', 0.35]]) { g.fillStyle = c; g.beginPath(); for (let a = 0; a < 6.28; a += 0.25) { const r = (44 + R() * 14) * s; g.lineTo(64 + Math.cos(a) * r, 64 + Math.sin(a) * r); } g.fill(); } });
-    const patch = (c, c2, seed) => () => { const R = rng(seed); g.fillStyle = c; g.beginPath(); for (let a = 0; a < 6.28; a += 0.3) { const r = 48 + R() * 13; g.lineTo(64 + Math.cos(a) * r, 64 + Math.sin(a) * r); } g.fill(); g.fillStyle = c2; for (let i = 0; i < 16; i++) { g.beginPath(); g.ellipse(26 + R() * 76, 26 + R() * 76, 4 + R() * 12, 2 + R() * 5, R() * 3, 0, 7); g.fill(); } };
-    reg('ice', 256, 896, 128, 128, patch('rgba(170,220,250,.85)', 'rgba(255,255,255,.7)', 14));
-    reg('mud', 384, 896, 128, 128, patch('rgba(92,58,28,.95)', 'rgba(60,36,16,.8)', 15));
-    reg('sand', 512, 896, 128, 128, patch('rgba(236,205,140,.95)', 'rgba(210,172,104,.8)', 16));
     reg('wheelRound', 640, 896, 128, 128, () => { g.fillStyle = '#17181b'; g.beginPath(); g.arc(64, 64, 62, 0, 7); g.fill(); g.fillStyle = '#c9ced6'; g.beginPath(); g.arc(64, 64, 42, 0, 7); g.fill(); g.fillStyle = '#26282d'; for (let i = 0; i < 5; i++) { const a = i * 1.2566; g.beginPath(); g.moveTo(64 + Math.cos(a - 0.4) * 37, 64 + Math.sin(a - 0.4) * 37); g.lineTo(64 + Math.cos(a + 0.4) * 37, 64 + Math.sin(a + 0.4) * 37); g.lineTo(64 + Math.cos(a) * 13, 64 + Math.sin(a) * 13); g.fill(); } });
     reg('blob', 768, 896, 128, 128, () => { const gr = g.createRadialGradient(64, 64, 18, 64, 64, 62); gr.addColorStop(0, 'rgba(0,0,0,.75)'); gr.addColorStop(1, 'rgba(0,0,0,0)'); g.fillStyle = gr; g.fillRect(0, 0, 128, 128); });
     reg('cow', 896, 896, 64, 64, (w, h) => { g.fillStyle = '#f6f3ee'; g.fillRect(0, 0, w, h); g.fillStyle = '#2b2624'; for (const [x, y, a, c] of [[14, 14, 15, 11], [46, 26, 13, 15], [18, 50, 16, 9], [58, 58, 10, 10]]) { g.beginPath(); g.ellipse(x, y, a, c, 0.4, 0, 7); g.fill(); } });

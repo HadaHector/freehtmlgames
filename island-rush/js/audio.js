@@ -43,11 +43,10 @@ const audio = (() => {
     suspend() { if (ctx) ctx.suspend(); }, resume() { if (ctx) ctx.resume(); },
     beep: go => tone(go ? 880 : 440, go ? 880 : 440, go ? 0.5 : 0.18, 'square', 0.16),
     boost() { burst(500, 0.9, 0.5, 'bandpass', 3200); tone(180, 700, 0.5, 'sawtooth', 0.12); },
-    pickup() { tone(700, 700, 0.08, 'square', 0.12); tone(1050, 1050, 0.16, 'square', 0.12, 0.08); },
     check() { [660, 880, 1100].forEach((f, i) => tone(f, f, 0.12, 'triangle', 0.3, i * 0.08)); },
     hit() { burst(900, 0.35, 0.8, 'lowpass', 120); tone(140, 45, 0.3, 'square', 0.3); },
     knock() { burst(1500, 0.14, 0.4, 'lowpass', 300); }, thump() { burst(260, 0.2, 0.7); tone(90, 40, 0.18, 'sine', 0.5); },
-    moo() { tone(190, 125, 0.75, 'sawtooth', 0.22); }, splash() { burst(1200, 0.4, 0.3, 'bandpass', 500); }, fall() { tone(600, 90, 0.9, 'triangle', 0.3); },
+    fall() { tone(600, 90, 0.9, 'triangle', 0.3); },
     finish() { [523, 659, 784, 1047, 784, 1047].forEach((f, i) => tone(f, f, i === 5 ? 0.6 : 0.16, 'square', 0.15, i * 0.13)); },
   };
 })();

@@ -1,5 +1,5 @@
 'use strict';
-// Car and road-object meshes. Local axes: x right, y up, z forward.
+// Car and cow meshes. Local axes: x right, y up, z forward.
 function buildCow(b, fr) {
   const W = [1, 1, 1], dk = hex(0x2b2624);
   box(b, fr, 0, 0.75, 0, 0.85, 0.85, 1.8, W, REG.cow, REG.cow, W);
@@ -47,24 +47,4 @@ function buildCar(paint) {
   lathe(w, wf, 0, 0, 0, [[0.3, -0.14], [0.36, -0.11], [0.36, 0.11], [0.3, 0.14]], 14, [0.1, 0.1, 0.11]);
   for (const s of [-1, 1]) w.face([s * 0.142, -0.34, -0.34], [s * 0.142, -0.34, 0.34], [s * 0.142, 0.34, 0.34], [s * 0.142, 0.34, -0.34], [s, 0.4, 0], REG.wheelRound, W, 0);
   return { body: new Mesh(b, 'atlas'), wheel: new Mesh(w, 'atlas') };
-}
-
-const objMesh = {};
-const OBJ = { // r = half width, l = half length, h = height, keep = speed kept on impact
-  cone: { r: 0.35, l: 0.35, h: 0.9, keep: 0.985, loose: 1 }, crate: { r: 0.75, l: 0.75, h: 1.4, keep: 0.86, loose: 1 },
-  barrel: { r: 0.5, l: 0.5, h: 1.2, keep: 0.88, loose: 1 }, hay: { r: 1.4, l: 1, h: 1.7, keep: 0.68, loose: 1 },
-  cow: { r: 0.8, l: 0.8, h: 1.6, keep: 0.6, loose: 1 }, snowball: { r: 1.5, l: 1.5, h: 2.9, keep: 0.6, burst: 1 },
-  slider: { r: 2.3, l: 0.6, h: 1.8, keep: 0.4 }, rock: { r: 1.4, l: 1.3, h: 1.7, keep: 0.4 }, nitro: { r: 1.1, l: 0.9, h: 3, pick: 1 },
-};
-function buildObjects() {
-  const mk = (name, fn) => { const b = new Builder(); fn(b); objMesh[name] = new Mesh(b, 'atlas'); }, W = [1, 1, 1], F = LOCAL;
-  mk('cone', b => { box(b, F, 0, 0, 0, 0.62, 0.07, 0.62, hex(0xd8480f)); lathe(b, F, 0, 0.07, 0, [[0.25, 0], [0.18, 0.28]], 8, hex(0xff6a1a)); lathe(b, F, 0, 0.35, 0, [[0.18, 0], [0.12, 0.22]], 8, W); lathe(b, F, 0, 0.57, 0, [[0.12, 0], [0.05, 0.3]], 8, hex(0xff6a1a)); });
-  mk('crate', b => box(b, F, 0, 0, 0, 1.4, 1.4, 1.4, W, REG.crate, REG.crate, W));
-  mk('barrel', b => { for (const [y, h, c] of [[0, 0.4, 0xd8302a], [0.4, 0.4, 0xffffff], [0.8, 0.4, 0xd8302a]]) lathe(b, F, 0, y, 0, [[0.45, 0], [0.48, h / 2], [0.45, h]], 10, hex(c)); lathe(b, F, 0, 1.18, 0, [[0.45, 0], [0, 0.02]], 10, hex(0x992018)); });
-  mk('hay', b => lathe(b, { o: [0, 0.9, 0], r: [0, 0, 1], u: [1, 0, 0], f: [0, 1, 0] }, 0, -1.3, 0, [[0, 0], [0.9, 0], [0.9, 2.6], [0, 2.6]], 14, W, REG.hay));
-  mk('cow', b => buildCow(b, F));
-  mk('snowball', b => lathe(b, F, 0, 0, 0, [[0, -1.5], [0.8, -1.27], [1.35, -0.65], [1.5, 0], [1.35, 0.65], [0.8, 1.27], [0, 1.5]], 12, W, REG.rock));
-  mk('slider', b => { box(b, F, 0, 0.35, 0, 4.4, 1.1, 0.7, W, REG.hazard); box(b, F, 0, 0, 0, 3.8, 0.35, 1.1, hex(0x3a3f47)); for (const x of [-2, 2]) { box(b, F, x, 1.45, 0, 0.3, 0.25, 0.3, hex(0x333333)); b.face([x - 0.2, 1.7, -0.1], [x + 0.2, 1.7, -0.1], [x + 0.2, 2.1, -0.1], [x - 0.2, 2.1, -0.1], [0, 0, 0], REG.white, [1, 0.6, 0.1]); } });
-  mk('rock', b => { lathe(b, F, 0, -0.3, 0, [[1.4, 0], [1.5, 0.7], [0.95, 1.6], [0, 2]], 7, hex(0xc98050), REG.rock); lathe(b, F, 0.9, -0.3, -0.6, [[0.7, 0], [0.6, 0.7], [0, 1]], 6, hex(0xb87248), REG.rock); });
-  mk('nitro', b => { lathe(b, F, 0, 0, 0, [[0, 0], [0.32, 0.05], [0.34, 0.9], [0.14, 1.15], [0.14, 1.32]], 10, hex(0x1f9cff)); lathe(b, F, 0, 0.35, 0, [[0.35, 0], [0.35, 0.28]], 10, W); lathe(b, F, 0, 1.32, 0, [[0.2, 0], [0.2, 0.12], [0, 0.14]], 8, hex(0xd8dce2)); });
 }

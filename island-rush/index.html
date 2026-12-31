@@ -30,20 +30,29 @@
   #toast.show { animation: toast 1.4s forwards; }
   #toast.big { font-size: 84px; animation-duration: .8s; }
   @keyframes toast { 0% { opacity: 0; transform: scale(1.7); } 12%, 70% { opacity: 1; transform: scale(1); } 100% { opacity: 0; transform: scale(.95); } }
-  #bottom { position: absolute; bottom: calc(18px + env(safe-area-inset-bottom)); left: 50%; transform: translateX(-50%); text-align: center; }
-  #speed { font-size: 38px; font-weight: 900; font-style: italic; line-height: 1; font-variant-numeric: tabular-nums; }
-  #bottom small { display: block; font-size: 11px; opacity: .85; margin-bottom: 8px; }
-  #nitro { pointer-events: auto; touch-action: none; width: 88px; height: 88px; border-radius: 50%; border: 4px solid rgba(255,255,255,.4); background: rgba(20,40,70,.45); font-weight: 900; font-size: 14px; opacity: .6; padding: 0; }
-  #nitro.ready { opacity: 1; border-color: #bff3ff; background: radial-gradient(circle at 50% 30%, #4fc8ff, #0c62c8); }
-  #nitro:active { transform: scale(.93); }
-  #nitro span { display: flex; justify-content: center; gap: 4px; margin-top: 6px; }
-  #nitro i { width: 9px; height: 16px; border-radius: 4px; background: rgba(0,0,0,.4); }
-  #nitro i.on { background: #ffe14a; }
-  .hint { position: absolute; bottom: calc(36px + env(safe-area-inset-bottom)); width: 76px; height: 76px; border-radius: 50%; border: 3px solid rgba(255,255,255,.35); display: flex; align-items: center; justify-content: center; font-size: 30px; opacity: .55; }
-  .hint.on { background: rgba(255,255,255,.35); opacity: 1; }
-  #hl { left: 14px; } #hr { right: 14px; }
-  #tip { display: none; position: absolute; bottom: calc(180px + env(safe-area-inset-bottom)); left: 20px; right: 20px; text-align: center; font-weight: 700; font-size: 16px; line-height: 1.4; padding: 8px; border-radius: 12px; background: rgba(0,0,0,.45); animation: fade 8s forwards; }
+  #speedo { position: absolute; bottom: calc(20px + env(safe-area-inset-bottom)); right: 106px; width: 80px; text-align: center; }
+  #speed { font-size: 34px; font-weight: 900; font-style: italic; line-height: 1; font-variant-numeric: tabular-nums; }
+  #speedo small { display: block; font-size: 11px; opacity: .85; }
+  .ctl { position: absolute; display: flex; align-items: center; justify-content: center; border: 3px solid rgba(255,255,255,.4); border-radius: 18px; background: rgba(15,25,40,.35); font-weight: 900; font-size: 15px; }
+  .ctl.on { background: rgba(255,255,255,.4); border-color: #fff; }
+  #hl, #hr { bottom: calc(20px + env(safe-area-inset-bottom)); width: 22%; max-width: 92px; height: 104px; font-size: 28px; }
+  #hl { left: 10px; } #hr { left: calc(16px + min(22%, 92px)); }
+  #gas { right: 10px; bottom: calc(104px + env(safe-area-inset-bottom)); width: 88px; height: 112px; }
+  #brake { right: 10px; bottom: calc(20px + env(safe-area-inset-bottom)); width: 88px; height: 76px; }
+  #gas.on { background: rgba(80,220,100,.55); } #brake.on { background: rgba(240,70,50,.6); }
+  #nitro { right: 106px; bottom: calc(120px + env(safe-area-inset-bottom)); width: 80px; height: 80px; border: 0; border-radius: 50%; opacity: .6; background: radial-gradient(circle, #12304f 60%, transparent 62%), conic-gradient(#4fd0ff var(--n, 0deg), rgba(0,0,0,.45) 0); }
+  #nitro.ready { opacity: 1; }
+  #nitro.on.ready { background: radial-gradient(circle, #1f8fe8 60%, transparent 62%), conic-gradient(#bff3ff var(--n, 0deg), rgba(0,0,0,.45) 0); }
+  #turn { position: absolute; top: calc(96px + env(safe-area-inset-top)); font-size: 54px; font-weight: 900; line-height: 1; letter-spacing: -4px; opacity: 0; transition: opacity .15s; }
+  #turn.show { opacity: .95; } #turn.l { left: 16px; } #turn.r { right: 20px; }
+  #turn.ok { color: #fff; } #turn.warm { color: #ffc93c; } #turn.hot { color: #ff4a36; }
+  #reset { position: absolute; right: 10px; top: calc(64px + env(safe-area-inset-top)); padding: 10px 12px; border: 0; border-radius: 12px; background: #e0561f; font-weight: 900; font-size: 14px; pointer-events: auto; }
+  #tip { display: none; position: absolute; top: 42%; left: 14px; right: 14px; text-align: center; font-weight: 700; font-size: 14px; line-height: 1.4; padding: 8px; border-radius: 12px; background: rgba(0,0,0,.45); animation: fade 9s forwards; }
   .first #tip { display: block; }
+  @media (max-height: 640px) {
+    #hl, #hr { height: 84px; } #brake { height: 62px; } #gas { height: 82px; bottom: calc(90px + env(safe-area-inset-bottom)); }
+    #nitro { width: 66px; height: 66px; right: 110px; bottom: calc(88px + env(safe-area-inset-bottom)); font-size: 12px; } #tip { font-size: 13px; top: 38%; }
+  }
   #flash { position: absolute; inset: 0; background: #fff; opacity: 0; pointer-events: none; }
   #flash.go { animation: flash .5s; }
   @keyframes flash { from { opacity: 1; } to { opacity: 0; } }
@@ -81,8 +90,10 @@
     <div id="top"><div id="time">0:00.00</div><div id="delta"></div></div>
     <button id="pauseBtn" aria-label="Pause">❚❚</button>
     <div id="toast"></div>
-    <div id="hints"><div class="hint" id="hl">◀</div><div class="hint" id="hr">▶</div><div id="tip">Hold left or right to steer.<br>Hold both to brake.</div></div>
-    <div id="bottom"><div id="speed">0</div><small>KM/H</small><button id="nitro">NITRO<span><i></i><i></i><i></i></span></button></div>
+    <div id="turn"></div>
+    <button id="reset" hidden>↺ Back to road</button>
+    <div id="hints"><div class="ctl" id="hl">◀</div><div class="ctl" id="hr">▶</div><div class="ctl" id="nitro">NITRO</div><div class="ctl" id="gas">GAS</div><div class="ctl" id="brake">BRAKE</div><div id="tip">Brake before the bend, gas on the way out.<br>Tap the brake while steering to drift.</div></div>
+    <div id="speedo"><div id="speed">0</div><small>KM/H</small></div>
   </div>
 
   <div class="screen" id="menu" hidden>
@@ -92,7 +103,7 @@
       <div id="medals"></div>
       <div id="colors"></div>
       <button class="btn go" id="start">RACE</button>
-      <p class="how">The car accelerates by itself. Hold the left or right side to steer, both to brake. Tap NITRO for a boost.<br>Keys: arrows, Space for nitro, R to restart.</p>
+      <p class="how">Brake before corners. Tap the brake while steering to drift: gas holds the slide, steering out ends it. Drifting fills your nitro.<br>Keys: arrows, Space for nitro, T back to road, R restart.</p>
       <div class="links"><button class="mute"></button><span id="ver"></span><a href="../">← All games</a></div>
     </div>
   </div>
