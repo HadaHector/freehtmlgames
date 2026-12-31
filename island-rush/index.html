@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#123a5c">
+<title>Island Rush</title>
+<style>
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body { margin: 0; height: 100%; overflow: hidden; background: #0b1622; color: #fff; font-family: "Trebuchet MS", system-ui, sans-serif; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; overscroll-behavior: none; }
+  [hidden] { display: none !important; }
+  button { font: inherit; color: inherit; cursor: pointer; touch-action: manipulation; }
+  #stage { position: fixed; top: 0; bottom: 0; left: 50%; transform: translateX(-50%); width: 100%; overflow: hidden; }
+  #c { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+  #load { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; text-align: center; padding: 30px; font-size: 20px; background: #123a5c; z-index: 30; }
+
+  #hud { position: absolute; inset: 0; pointer-events: none; text-shadow: 0 2px 3px rgba(0,0,0,.55); transition: opacity .3s; }
+  #hud.over { opacity: 0; }
+  #hud.over * { pointer-events: none !important; }
+  #pad { position: absolute; inset: 0; pointer-events: auto; touch-action: none; }
+  #top { position: absolute; top: calc(10px + env(safe-area-inset-top)); left: 0; right: 0; text-align: center; }
+  #time { font-size: 34px; font-weight: 900; font-style: italic; font-variant-numeric: tabular-nums; letter-spacing: 1px; }
+  #delta { height: 26px; font-size: 22px; font-weight: 900; opacity: 0; font-variant-numeric: tabular-nums; }
+  #delta.show { animation: fade 2.6s forwards; }
+  #delta.good { color: #7dff6a; } #delta.bad { color: #ff8472; }
+  @keyframes fade { 0%, 75% { opacity: 1; } 100% { opacity: 0; } }
+  #map { position: absolute; left: 6px; top: calc(8px + env(safe-area-inset-top)); width: 84px; height: 84px; opacity: .9; }
+  #pauseBtn { position: absolute; right: 10px; top: calc(10px + env(safe-area-inset-top)); width: 46px; height: 46px; border: 0; border-radius: 12px; background: rgba(0,0,0,.35); font-size: 18px; pointer-events: auto; }
+  #toast { position: absolute; top: 25%; left: 0; right: 0; text-align: center; font-size: 26px; font-weight: 900; font-style: italic; opacity: 0; letter-spacing: 1px; }
+  #toast.show { animation: toast 1.4s forwards; }
+  #toast.big { font-size: 84px; animation-duration: .8s; }
+  @keyframes toast { 0% { opacity: 0; transform: scale(1.7); } 12%, 70% { opacity: 1; transform: scale(1); } 100% { opacity: 0; transform: scale(.95); } }
+  #bottom { position: absolute; bottom: calc(18px + env(safe-area-inset-bottom)); left: 50%; transform: translateX(-50%); text-align: center; }
+  #speed { font-size: 38px; font-weight: 900; font-style: italic; line-height: 1; font-variant-numeric: tabular-nums; }
+  #bottom small { display: block; font-size: 11px; opacity: .85; margin-bottom: 8px; }
+  #nitro { pointer-events: auto; touch-action: none; width: 88px; height: 88px; border-radius: 50%; border: 4px solid rgba(255,255,255,.4); background: rgba(20,40,70,.45); font-weight: 900; font-size: 14px; opacity: .6; padding: 0; }
+  #nitro.ready { opacity: 1; border-color: #bff3ff; background: radial-gradient(circle at 50% 30%, #4fc8ff, #0c62c8); }
+  #nitro:active { transform: scale(.93); }
+  #nitro span { display: flex; justify-content: center; gap: 4px; margin-top: 6px; }
+  #nitro i { width: 9px; height: 16px; border-radius: 4px; background: rgba(0,0,0,.4); }
+  #nitro i.on { background: #ffe14a; }
+  .hint { position: absolute; bottom: calc(36px + env(safe-area-inset-bottom)); width: 76px; height: 76px; border-radius: 50%; border: 3px solid rgba(255,255,255,.35); display: flex; align-items: center; justify-content: center; font-size: 30px; opacity: .55; }
+  .hint.on { background: rgba(255,255,255,.35); opacity: 1; }
+  #hl { left: 14px; } #hr { right: 14px; }
+  #tip { display: none; position: absolute; bottom: calc(180px + env(safe-area-inset-bottom)); left: 20px; right: 20px; text-align: center; font-weight: 700; font-size: 16px; line-height: 1.4; padding: 8px; border-radius: 12px; background: rgba(0,0,0,.45); animation: fade 8s forwards; }
+  .first #tip { display: block; }
+  #flash { position: absolute; inset: 0; background: #fff; opacity: 0; pointer-events: none; }
+  #flash.go { animation: flash .5s; }
+  @keyframes flash { from { opacity: 1; } to { opacity: 0; } }
+
+  .screen { position: absolute; inset: 0; z-index: 10; display: flex; flex-direction: column; align-items: center; padding: calc(28px + env(safe-area-inset-top)) 18px calc(20px + env(safe-area-inset-bottom)); overflow: auto; }
+  .screen h1 { margin: 0; font-size: clamp(44px, 13vh, 64px); line-height: .88; font-style: italic; font-weight: 900; text-align: center; color: #fff; text-shadow: 0 4px 0 #d8341f, 0 9px 16px rgba(0,0,0,.45); transform: rotate(-4deg); }
+  .screen h1 span { color: #ffd84a; }
+  .card { width: 100%; max-width: 340px; background: rgba(10,28,48,.82); border-radius: 18px; padding: 16px; text-align: center; margin-top: auto; }
+  #pause, #result { background: rgba(5,15,28,.35); } #pause .card { margin: auto; }
+  .btn { display: block; width: 100%; border: 0; border-radius: 12px; padding: 14px; margin-top: 10px; font-size: 18px; font-weight: 900; background: #2a5a8a; }
+  .btn.go { background: linear-gradient(#ff7a2e, #e03a16); font-size: 24px; font-style: italic; padding: 16px; }
+  .btn:active { transform: translateY(2px); }
+  #colors { display: flex; justify-content: center; gap: 9px; margin: 12px 0 2px; }
+  #colors button { width: 36px; height: 36px; border-radius: 50%; border: 3px solid rgba(255,255,255,.25); padding: 0; }
+  #colors button.on { border-color: #fff; transform: scale(1.15); }
+  #bestLine { font-size: 18px; font-weight: 900; }
+  #medals { display: flex; justify-content: center; gap: 16px; font-size: 14px; margin-top: 5px; opacity: .9; }
+  .how { font-size: 13px; line-height: 1.45; opacity: .85; margin: 12px 0 0; }
+  .links { display: flex; justify-content: space-between; align-items: center; margin-top: 10px; font-size: 14px; }
+  .links a, .links button { color: #bfe0ff; background: none; border: 0; padding: 8px 4px; text-decoration: none; }
+  #ver { font-size: 11px; opacity: .5; }
+  #resMedal { font-size: 60px; line-height: 1; } #resTime { font-size: 46px; font-weight: 900; font-style: italic; font-variant-numeric: tabular-nums; }
+  #resNote { color: #ffe14a; font-weight: 700; } #resNext { font-size: 14px; opacity: .85; margin-top: 6px; }
+  h2 { margin: 0 0 4px; }
+</style>
+</head>
+<body>
+<div id="stage">
+  <canvas id="c"></canvas>
+  <div id="flash"></div>
+
+  <div id="hud" hidden>
+    <div id="pad"></div>
+    <canvas id="map"></canvas>
+    <div id="top"><div id="time">0:00.00</div><div id="delta"></div></div>
+    <button id="pauseBtn" aria-label="Pause">❚❚</button>
+    <div id="toast"></div>
+    <div id="hints"><div class="hint" id="hl">◀</div><div class="hint" id="hr">▶</div><div id="tip">Hold left or right to steer.<br>Hold both to brake.</div></div>
+    <div id="bottom"><div id="speed">0</div><small>KM/H</small><button id="nitro">NITRO<span><i></i><i></i><i></i></span></button></div>
+  </div>
+
+  <div class="screen" id="menu" hidden>
+    <h1>ISLAND<br><span>RUSH</span></h1>
+    <div class="card">
+      <div id="bestLine"></div>
+      <div id="medals"></div>
+      <div id="colors"></div>
+      <button class="btn go" id="start">RACE</button>
+      <p class="how">The car accelerates by itself. Hold the left or right side to steer, both to brake. Tap NITRO for a boost.<br>Keys: arrows, Space for nitro, R to restart.</p>
+      <div class="links"><button class="mute"></button><span id="ver"></span><a href="../">← All games</a></div>
+    </div>
+  </div>
+
+  <div class="screen" id="pause" hidden>
+    <div class="card">
+      <h2>Paused</h2>
+      <button class="btn go" id="resume">Resume</button>
+      <button class="btn" id="restart">Restart</button>
+      <button class="btn" id="quit">Quit to menu</button>
+      <div class="links"><button class="mute"></button></div>
+    </div>
+  </div>
+
+  <div class="screen" id="result" hidden>
+    <div class="card">
+      <div id="resMedal"></div>
+      <div id="resTime"></div>
+      <div id="resNote"></div>
+      <div id="resNext"></div>
+      <button class="btn go" id="again">Race again</button>
+      <button class="btn" id="toMenu">Menu</button>
+    </div>
+  </div>
+  <div id="load">Building the island…</div>
+</div>
+<script src="js/gl.js"></script>
+<script src="js/textures.js"></script>
+<script src="js/track.js"></script>
+<script src="js/world.js"></script>
+<script src="js/models.js"></script>
+<script src="js/audio.js"></script>
+<script src="js/game.js"></script>
+</body>
+</html>
